@@ -1,9 +1,9 @@
-# Space Shadows v2.2 — real photographs
+# Space Shadows v2.3 — open astronomical photo libraries
 
 Play: https://crmry.github.io/space-shadows/
 
-- 49 active photo-backed discoveries; 37 new NASA/Hubble image references. The original 500-object catalog remains in Git history. No drawings or text-only questions. Some images are scientific mosaics or close-ups; some verified links are thumbnails. Images are hosted remotely.
-- Three choices, with same-category alternatives preferred. Failed image loads skip without penalty; skipped-photo runs are unranked.
-- Five lives, 3/2/1 stars for correct answers, one life lost for a wrong guess, one life restored every five consecutive first-try correct answers. One initial hint, 5 stars per additional hint, at most 3 stored and one per question. Adventure and Challenge modes; local scores and collections. Existing compatible runs can continue; earlier catalog runs are not ranked against the larger deck. Historical scores remain in storage.
-- Self-contained HTML embeds game, styles and data; source files maintained in sync. No service worker cache. Run node test.js for engine checks.
-- Credits: CREDITS.md. Real images require connectivity. No on-device testing of this release yet.
+Active catalog: 228 original objects with image references (49 previous, 92 new 2MASS Messier entries, 87 new NOIRLab constellation entries). The original 500 remain in Git history. The new references are matched by name and catalog identifier against the named Wikimedia Commons image collections, with representative images retrieved; not every remote image response has been checked individually. No generated drawings or text-only questions. Photos include real infrared composites, observed star fields and scientific mosaics. The game skips unavailable images without penalty, trying an alternate source when available. Images still require internet connectivity.
+
+Three same-category-first choices; five lives; 3/2/1 stars; one life restored per five first-try correct answers; one starting hint, additional hints cost five stars, max three stored and one per question. No guessing timer. Adventure/Challenge modes and browser-local scores and collections; earlier catalog runs are not ranked against the larger deck.
+
+Source libraries: 2MASS public-domain gallery https://irsa.ipac.caltech.edu/data/2MASS/docs/gallery/messiercat.html ; NOIRLab 88 Constellations Project https://noirlab.edu/public/education/constellations/ ; Wikimedia Commons. Credits and license links appear in the game and CREDITS.md. Self-contained index.html, no service worker cache. Run node test.js for engine tests.
