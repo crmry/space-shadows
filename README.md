@@ -1,11 +1,10 @@
-# Space Shadows v2.0.1
+# Space Shadows v2.1 — real photos only
 
 Play: https://crmry.github.io/space-shadows/
 
-- Exactly three choices. First/second/third attempt: 3/2/1 stars; each wrong guess costs one heart. Five first-attempt correct answers in a row replenish one heart (maximum five).
-- Start each run with one free text hint. One hint per question. Buy one hint for five stars; maximum three in inventory. Leaderboards rank remaining stars, then discoveries, then best streak. No timer.
-- Adventure mode: restore five hearts on depletion and continue. Challenge mode: zero hearts ends the run. Scores and discovery collections are saved locally in the browser; no global backend.
-- Photo deck: 12 individually matched NASA images, referenced from NASA servers (not locally bundled). Some are scientific false-color or processed mosaics. Photographs are dimmed/desaturated for guessing and restored on correct answers. The 500-discovery deck uses text questions where no photo has been verified; no schematic drawings are shown. A failed photo load switches to a readable text question. Legacy SVG files remain in the repository but are not used by v2.
-- New v2 saved runs are independent of v1 progress. No repeat during a run; unanswered in-progress questions and answer states survive refresh. Previously collected v2 discoveries are retained by nickname.
-- Source credits: CREDITS.md. The original catalog facts have not been individually revalidated; photo deck is an initial subset, not 500 verified photos. Offline app shell/text deck available after caching; NASA photos require connectivity.
-- Deploy main / root in GitHub Pages. No build step. Run `node test.js` for automated rule checks.
+- The active catalog contains 12 NASA-photo-backed objects. The 488 unillustrated entries, the mixed text deck and all drawing-based questions have been removed from gameplay. Old SVG assets remain in repository history and the legacy folder, but are not used. Photos display in color for visual recognition; some astronomical imagery is scientifically processed or false color.
+- Every question has exactly three choices. Answers and hint purchases stay disabled until the photograph loads. Failed or stalled image downloads skip the question with no new heart, star or hint charge; no text-question substitution. Runs with skipped photos are not ranked.
+- First/second/third attempt: 3/2/1 stars. Wrong answer: lose one heart. Five consecutive first-try correct answers restore one heart (max five). Start with one free text hint. Buy one for five stars; max three stored, one per question.
+- Adventure: restore five hearts on depletion. Challenge: zero hearts ends the run. Leaderboard ranks unspent stars; local to this browser. Discovery collection and saved photo runs remain available; old mixed-deck runs are archived locally and their leaderboard scores excluded.
+- Photos are hosted by NASA, so connectivity is needed for image loading. No timer for guesses. No animations, sounds or flashing. Trivia is limited to two sentences.
+- Sources: CREDITS.md. Run `node test.js` for rule checks. GitHub Pages: main / root.
