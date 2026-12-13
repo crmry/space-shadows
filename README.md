@@ -1,4 +1,4 @@
-# Space Shadows v2.1 — real photos only
+# Space Shadows v2.1.1 — real photos only
 
 Play: https://crmry.github.io/space-shadows/
 
@@ -8,3 +8,5 @@ Play: https://crmry.github.io/space-shadows/
 - Adventure: restore five hearts on depletion. Challenge: zero hearts ends the run. Leaderboard ranks unspent stars; local to this browser. Discovery collection and saved photo runs remain available; old mixed-deck runs are archived locally and their leaderboard scores excluded.
 - Photos are hosted by NASA, so connectivity is needed for image loading. No timer for guesses. No animations, sounds or flashing. Trivia is limited to two sentences.
 - Sources: CREDITS.md. Run `node test.js` for rule checks. GitHub Pages: main / root.
+
+- Published index.html embeds game code, catalog and styles to prevent mixed asset versions. Legacy service workers are retired. Separate JS/CSS files are retained for maintenance; update the embedded page whenever they change. Local saved data remains intact.

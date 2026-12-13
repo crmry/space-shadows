@@ -16,13 +16,14 @@ const SpaceGame=(function engine(){
  return {MAX_LIVES,MAX_HINTS,HINT_COST,rand,shuffle,deck,options,newRun,next,skip,buy,hint,guess,resume,mask};
 })();
 if(typeof module!=='undefined')module.exports=SpaceGame;
-if(typeof document!=='undefined'){document.addEventListener('DOMContentLoaded',()=>(function browser(G,objects){
+if(typeof document!=='undefined'){const launch=()=>{try{(function browser(G,objects){
  const $=id=>document.getElementById(id), key="space-shadows-v2", map=new Map(objects.map(o=>[o.id,o]));
  let store={run:null,board:[],collections:{}}, available=true;
  try{const raw=JSON.parse(localStorage.getItem(key));if(raw&&Array.isArray(raw.board)&&raw.collections&&typeof raw.collections==="object")store=raw}catch{available=false}
  // Preserve compatible photo runs, archive retired mixed-deck runs rather than reusing their scores.
  let run=store.run, view="start", imageReady=false, imageFailed=false, renderedId=null, loadToken=0, feedback="";
- if(run){const valid=run.type==="photo"&&Array.isArray(run.seen)&&Array.isArray(run.found)&&run.seen.every(id=>map.has(id))&&run.found.every(id=>map.has(id))&&(!run.round||map.has(run.round.id)&&run.round.options?.length===3&&run.round.options.every(id=>map.has(id)));if(!valid){store.retiredRun=run;run=null}else run.skipped??=[];}
+ store.board=store.board.filter(x=>x&&typeof x.name==="string"&&Number.isFinite(x.stars));
+ if(run){const valid=typeof run.name==="string"&&Number.isInteger(run.lives)&&run.lives>=0&&run.lives<=5&&Number.isInteger(run.stars)&&run.stars>=0&&Number.isInteger(run.hints)&&run.hints>=0&&run.hints<=3&&run.type==="photo"&&Array.isArray(run.seen)&&Array.isArray(run.found)&&run.seen.every(id=>map.has(id))&&run.found.every(id=>map.has(id))&&(!run.round||map.has(run.round.id)&&run.round.options?.length===3&&run.round.options.every(id=>map.has(id)));if(!valid){store.retiredRun=run;run=null}else run.skipped??=[];}
  text("catalog-count",objects.length+" space discoveries with real NASA photographs.");
  const pages=["start","play","end","leaderboard","gallery"];
  function save(){store.run=run;try{if(available)localStorage.setItem(key,JSON.stringify(store))}catch{available=false}$("storage-note").hidden=available}
@@ -58,4 +59,6 @@ if(typeof document!=='undefined'){document.addEventListener('DOMContentLoaded',(
  $("adventure").onclick=()=>start("adventure");$("challenge").onclick=()=>start("challenge");$("continue").onclick=()=>{renderedId=null;feedback="";render()};$("home").onclick=home;$("rank").onclick=ranks;$("collection").onclick=gallery;$("rank-mode").onchange=ranks;
  $("buy").onclick=()=>{if(imageReady&&G.buy(run)){feedback="One hint added. −"+G.HINT_COST+" stars.";save();render()}};$("clue-button").onclick=()=>{if(imageReady&&G.hint(run)){save();render()}};$("next").onclick=()=>{if(!run.round?.solved)return;feedback="";G.next(run,objects);save();render()};$("recover").onclick=()=>{if(G.resume(run)){feedback="Five hearts restored. Keep exploring!";save();render()}};$("finish").onclick=()=>{if(confirm("End this run and save your score?")){record();end()}};$("new-game").onclick=home;
  save();if(run&&!run.ended)render();else home();
-})(SpaceGame,SPACE_OBJECTS));if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+ for(const id of ['home','rank','collection','adventure','challenge','continue'])$(id).disabled=false;
+ $('boot-status').hidden=true;
+})(SpaceGame,SPACE_OBJECTS);}catch(e){console.error('Space Shadows startup failed',e);const el=document.getElementById('boot-status');if(el){el.hidden=false;el.textContent='Game could not start. Please reload this page.';}}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',launch,{once:true});else launch();}

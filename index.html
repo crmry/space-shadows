@@ -1,11 +1,268 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f1f5fa"><title>Space Shadows — Space Explorers</title><link rel="stylesheet" href="style.css"><script defer src="objects.js"></script><script defer src="game.js"></script></head><body><main class="game">
-<header class="header"><div><p class="eyebrow">EXPLORE THE UNIVERSE · V2.1</p><h1>Space Shadows</h1></div><div class="stars" aria-label="Spendable stars">★ <strong id="stars">0</strong></div></header>
-<nav class="tabs"><button id="home" class="secondary">Home</button><button id="rank" class="secondary">Leaderboard</button><button id="collection" class="secondary">Collection</button></nav>
-<p id="storage-note" class="notice" hidden>Progress cannot be saved in this browser.</p>
-<section id="start"><h2>Ready, space explorer?</h2><label for="nickname">Your nickname</label><input id="nickname" maxlength="24" placeholder="Explorer" autocomplete="off"><p id="catalog-count" class="notice">12 space discoveries with real NASA photographs.</p><button id="adventure" class="next">Adventure mode</button><p>Continue exploring when hearts run out.</p><button id="challenge" class="next">Challenge mode</button><p>Highest remaining stars wins. Zero hearts ends the run.</p><button id="continue" class="secondary" hidden>Resume saved run</button><details><summary>How to play</summary><p>Three choices. First, second and third attempts earn 3, 2 and 1 star. Each wrong answer costs a heart. Five first-try correct answers in a row restore a heart. Begin with one hint; buy another for five stars, up to three stored. One text hint per question. Every question has a real photograph. If a photo cannot load, the game skips it without charging a heart, star or hint. No timer.</p></details></section>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f1f5fa"><title>Space Shadows — Space Explorers</title><style>:root{color-scheme:light dark;--bg:#eaf0f6;--card:#f9fbfe;--ink:#162b43;--muted:#4f647b;--line:#b8c8d8;--picture:#dce6ef;--button:#e6eef7;--accent:#254f75;--accent-text:#fff;--gold:#946019;--correct:#315f4a;--soft:#e6f0e9;--disabled:#e1e6eb;--disabled-ink:#546172;font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);padding:clamp(10px,3vw,30px);line-height:1.5}button,input{font:inherit}button{min-height:56px;border:2px solid var(--line);border-radius:14px;background:var(--button);color:var(--ink);font-weight:700;cursor:pointer;padding:12px 14px;line-height:1.28;overflow-wrap:anywhere}button:focus-visible,input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}button:disabled{cursor:default;background:var(--disabled);color:var(--disabled-ink);border-color:var(--line)}[hidden]{display:none!important}.game{max-width:560px;margin:auto;padding:clamp(14px,4vw,28px);background:var(--card);border:1px solid var(--line);border-radius:24px}.header{display:flex;align-items:center;justify-content:space-between;gap:12px}.eyebrow{font-size:.7rem;letter-spacing:.12em;font-weight:750;color:var(--muted);margin:0}h1{font-size:clamp(1.6rem,5.5vw,2.3rem);line-height:1.2;margin:4px 0 0}.stars{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:14px;padding:8px 12px;color:var(--gold);font-size:1.25rem;min-width:78px;justify-content:center}.progress-row{display:flex;align-items:center;gap:14px;margin:20px 0 12px;color:var(--muted);font-weight:650;font-variant-numeric:tabular-nums}.progress-row span{min-width:90px}progress{flex:1;min-width:0;accent-color:var(--accent);height:12px}.setting{border:0;margin:0 0 20px;padding:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.setting legend{font-size:.86rem;color:var(--muted);font-weight:650;margin-bottom:6px}.setting label{position:relative;flex:1;min-width:110px}.setting input{position:absolute;width:1px;height:1px;opacity:0}.setting span{display:flex;align-items:center;justify-content:center;min-height:48px;border:2px solid var(--line);border-radius:12px;font-weight:650;cursor:pointer}.setting input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}h2{font-size:clamp(1.15rem,4vw,1.45rem);text-align:center;margin:0 0 12px}.picture{display:flex;align-items:center;justify-content:center;background:var(--picture);border-radius:20px;height:clamp(190px,42vw,260px);padding:15px;margin-bottom:16px}.picture img{height:100%;width:auto;max-width:100%;object-fit:contain}.picture img.shadow{filter:brightness(0)}.answers{display:grid;gap:10px;grid-auto-rows:minmax(58px,auto)}.answer{font-size:1.08rem;width:100%;text-align:center}.answer.correct{background:var(--soft);border-color:var(--correct);color:var(--correct)}.answer.wrong{text-decoration:none}.help{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.secondary{background:transparent;font-size:.95rem}.info{min-height:120px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px;background:var(--card)}.info p{margin:0}.info p+p{margin-top:8px}.info #message{font-weight:750}.info #clue,.info #fact{color:var(--ink)}.next{width:100%;background:var(--accent);color:var(--accent-text);border-color:var(--accent);font-size:1.05rem}.notice{color:var(--muted);font-size:.85rem}.finish-symbol{font-size:8rem;color:var(--gold)}#complete{text-align:center}footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:18px}footer small{font-size:.75rem}@media(prefers-color-scheme:dark){:root{--bg:#111d2d;--card:#19283a;--ink:#edf3f9;--muted:#c0d0df;--line:#637c95;--picture:#b6c9dc;--button:#273d54;--accent:#a9c9e8;--accent-text:#14293e;--gold:#f0cf85;--correct:#b1e0c3;--soft:#29463b;--disabled:#2b3745;--disabled-ink:#b1bbc7}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:16px 0}.tabs button{font-size:.85rem;min-height:45px;padding:6px}.hud{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:8px;text-align:center;border:1px solid var(--line);padding:12px 5px;border-radius:14px}.hud small,.hud strong{display:block}.hud small{font-size:.75rem;color:var(--muted)}.hearts{color:#d24c5a;font-size:1.45rem;letter-spacing:1px;white-space:nowrap}.hud strong{font-size:1.25rem}select,#nickname{width:100%;padding:12px;margin:5px 0 14px;min-height:48px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}label{display:block;font-weight:700}#start p{margin:8px 0 14px}#start details{margin-top:16px}#start summary{cursor:pointer;font-weight:700}.wide,#continue{width:100%;margin-top:10px}.picture.photo{background:#080f19;color:white;height:clamp(210px,52vw,320px);overflow:hidden}.picture.photo img{height:100%;width:100%;object-fit:contain}.picture.photo img.mystery{filter:none}#text-question{text-align:center;font-size:1.18rem;line-height:1.6;padding:8px}#photo-note{margin:-8px 0 14px}#gallery-list{display:grid;gap:12px}#gallery-list article{border:1px solid var(--line);border-radius:12px;padding:12px}#gallery-list h3{margin:0 0 8px}#gallery-list img{display:block;max-width:100%;max-height:240px;margin:auto}#gallery-list a,#credit{font-size:.8rem;color:var(--accent)}#ranks li{padding:12px 0;border-bottom:1px solid var(--line)}#end{text-align:center}footer a{color:var(--ink)}
+
+#image-status{color:white;text-align:center;font-size:1.1rem;padding:12px}
+</style></head><body><main class="game">
+<header class="header"><div><p class="eyebrow">EXPLORE THE UNIVERSE · V2.1.1</p><h1>Space Shadows</h1></div><div class="stars" aria-label="Spendable stars">★ <strong id="stars">0</strong></div></header>
+<nav class="tabs"><button disabled id="home" class="secondary">Home</button><button disabled id="rank" class="secondary">Leaderboard</button><button disabled id="collection" class="secondary">Collection</button></nav>
+<p id="boot-status" class="notice" role="status">Starting game…</p><noscript><p>Please enable JavaScript in your browser to play.</p></noscript><p id="storage-note" class="notice" hidden>Progress cannot be saved in this browser.</p>
+<section id="start"><h2>Ready, space explorer?</h2><label for="nickname">Your nickname</label><input id="nickname" maxlength="24" placeholder="Explorer" autocomplete="off"><p id="catalog-count" class="notice">12 space discoveries with real NASA photographs.</p><button disabled id="adventure" class="next">Adventure mode</button><p>Continue exploring when hearts run out.</p><button disabled id="challenge" class="next">Challenge mode</button><p>Highest remaining stars wins. Zero hearts ends the run.</p><button disabled id="continue" class="secondary" hidden>Resume saved run</button><details><summary>How to play</summary><p>Three choices. First, second and third attempts earn 3, 2 and 1 star. Each wrong answer costs a heart. Five first-try correct answers in a row restore a heart. Begin with one hint; buy another for five stars, up to three stored. One text hint per question. Every question has a real photograph. If a photo cannot load, the game skips it without charging a heart, star or hint. No timer.</p></details></section>
 <section id="play" hidden><div class="hud"><div><span id="hearts" class="hearts"></span><small id="lives"></small></div><div><strong id="hints"></strong><small>Hints available</small></div><div><strong id="streak"></strong><small>Streak / 5</small></div></div><p id="player" class="notice"></p><div class="progress-row"><span id="progress-text"></span><progress id="progress"></progress></div><h2 id="question">What is this space object?</h2><div id="photo-box" class="picture photo"><img id="object-image" alt="Mystery space photograph" referrerpolicy="no-referrer" draggable="false"><p id="image-status" role="status" hidden>Loading space photograph…</p></div><p id="photo-note" class="notice"></p><div id="answers" class="answers"></div><div class="help"><button id="clue-button" class="secondary">Use text hint</button><button id="buy" class="secondary">Buy hint · 5 ★</button></div><div class="info" aria-live="polite"><p id="message"></p><p id="clue" hidden></p><p id="fact" hidden></p><a id="credit" target="_blank" rel="noopener noreferrer" hidden></a></div><button id="next" class="next" disabled>Next discovery</button><button id="finish" class="secondary wide">End run and save score</button></section>
 <section id="end" hidden><h2 id="end-title"></h2><p id="end-message"></p><button id="recover" class="next" hidden>Restore 5 hearts and continue</button><button id="new-game" class="secondary wide">Back to home</button></section>
 <section id="leaderboard" hidden><h2>Space Explorers</h2><p class="notice">Real-photo collection</p><label for="rank-mode">Mode</label><select id="rank-mode"><option value="challenge">Challenge</option><option value="adventure">Adventure</option></select><ol id="ranks"></ol><p class="notice">Scores are stored only on this browser. Rankings use unspent stars.</p></section>
 <section id="gallery" hidden><h2>Discovery collection</h2><p id="gallery-info" class="notice"></p><div id="gallery-list"></div></section>
-<footer>Take your time. No timer, sounds or flashing.<br><a href="CREDITS.md">Image credits and sources</a></footer></main></body></html>
+<footer>Take your time. No timer, sounds or flashing.<br><a href="CREDITS.md">Image credits and sources</a></footer></main><script>/* Photo-only educational collection. See CREDITS.md. */
+const SPACE_OBJECTS=[
+  {
+    "id": "sun",
+    "name": "Sun",
+    "clue": "I am the star at the center of our solar system.",
+    "fact": "The Sun provides the light and heat that reach Earth.",
+    "category": "star",
+    "family": "star",
+    "source": "https://science.nasa.gov/solar-system/",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia26/pia26681/PIA26681.jpg?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/photojournal/image-of-sun-from-nasas-solar-dynamics-observatory/",
+      "credit": "NASA/GSFC/Solar Dynamics Observatory"
+    },
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia26/pia26681/PIA26681.jpg?fit=clip&h=150&w=150"
+  },
+  {
+    "id": "mercury",
+    "name": "Mercury",
+    "clue": "I am the closest planet to the Sun.",
+    "fact": "Mercury is the smallest of the eight planets.",
+    "category": "planet",
+    "family": "round",
+    "source": "https://science.nasa.gov/solar-system/",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia10/pia10398/PIA10398.jpg?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/photojournal/mercury-shows-its-true-colors/",
+      "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington"
+    },
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia10/pia10398/PIA10398.jpg?fit=clip&h=150&w=150"
+  },
+  {
+    "id": "venus",
+    "name": "Venus",
+    "clue": "I am the second planet from the Sun.",
+    "fact": "Venus is hotter than Mercury because its thick atmosphere traps heat.",
+    "category": "planet",
+    "family": "round",
+    "source": "https://science.nasa.gov/solar-system/",
+    "photo": {
+      "url": "https://science.nasa.gov/wp-content/uploads/2024/03/venus-mariner-10-pia23791-fig2.jpg",
+      "source": "https://science.nasa.gov/image-detail/venus-mariner-10-pia23791-fig2-2/",
+      "credit": "NASA/JPL-Caltech"
+    },
+    "image": "https://science.nasa.gov/wp-content/uploads/2024/03/venus-mariner-10-pia23791-fig2.jpg"
+  },
+  {
+    "id": "earth",
+    "name": "Earth",
+    "clue": "I am the planet where we live.",
+    "fact": "Earth has liquid oceans and is the only planet known to have life.",
+    "category": "planet",
+    "family": "round",
+    "source": "https://science.nasa.gov/solar-system/",
+    "photo": {
+      "url": "https://images-assets.nasa.gov/image/as17-148-22727/as17-148-22727~medium.jpg",
+      "source": "https://science.nasa.gov/resource/the-blue-marble/",
+      "credit": "NASA Johnson Space Center"
+    },
+    "image": "https://images-assets.nasa.gov/image/as17-148-22727/as17-148-22727~medium.jpg"
+  },
+  {
+    "id": "mars",
+    "name": "Mars",
+    "clue": "I am the fourth planet from the Sun.",
+    "fact": "Mars looks reddish because of iron-rich dust.",
+    "category": "planet",
+    "family": "round",
+    "source": "https://science.nasa.gov/solar-system/",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia02/pia02981/PIA02981.jpg?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/photojournal/mars-full-disk-approach-view-from-mariner-7/",
+      "credit": "NASA/JPL"
+    },
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia02/pia02981/PIA02981.jpg?fit=clip&h=150&w=150"
+  },
+  {
+    "id": "jupiter",
+    "name": "Jupiter",
+    "clue": "I am the largest planet in our solar system.",
+    "fact": "Jupiter has a giant storm called the Great Red Spot.",
+    "category": "planet",
+    "family": "round",
+    "source": "https://science.nasa.gov/solar-system/",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia01/pia01509/PIA01509.jpg?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/photojournal/jupiter-full-disk-with-great-red-spot/",
+      "credit": "NASA/JPL"
+    },
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia01/pia01509/PIA01509.jpg?fit=clip&h=150&w=150"
+  },
+  {
+    "id": "saturn",
+    "name": "Saturn",
+    "clue": "I am famous for my wide, bright rings.",
+    "fact": "Saturn's rings contain pieces of ice and rock.",
+    "category": "planet",
+    "family": "ringed",
+    "source": "https://science.nasa.gov/solar-system/",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/general/images/2024/03/saturn-farewell-pia21345.jpg",
+      "source": "https://science.nasa.gov/image-detail/amf-cda9ff2b-35bd-4a6f-9c87-de73faf68c94/",
+      "credit": "NASA/JPL-Caltech/Space Science Institute"
+    },
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/general/images/2024/03/saturn-farewell-pia21345.jpg"
+  },
+  {
+    "id": "uranus",
+    "name": "Uranus",
+    "clue": "I am a giant planet that spins on its side.",
+    "fact": "Uranus has a blue-green atmosphere and faint rings.",
+    "category": "planet",
+    "family": "ringed",
+    "source": "https://science.nasa.gov/solar-system/",
+    "photo": {
+      "url": "https://images-assets.nasa.gov/image/PIA18182/PIA18182~orig.jpg?crop=faces%2Cfocalpoint&fit=clip&h=1720&w=1720",
+      "source": "https://science.nasa.gov/image-detail/amf-pia18182/",
+      "credit": "NASA/JPL"
+    },
+    "image": "https://images-assets.nasa.gov/image/PIA18182/PIA18182~orig.jpg?crop=faces%2Cfocalpoint&fit=clip&h=1720&w=1720"
+  },
+  {
+    "id": "neptune",
+    "name": "Neptune",
+    "clue": "I am the farthest of the eight planets from the Sun.",
+    "fact": "Neptune has very fast winds.",
+    "category": "planet",
+    "family": "round",
+    "source": "https://science.nasa.gov/solar-system/",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/2023/09/p/i/a/0/PIA01492-1.jpg?fit=clip&h=2185&w=2188",
+      "source": "https://science.nasa.gov/image-detail/amf-2a9a3aef-acf0-4334-b13e-9adb839cf331/",
+      "credit": "NASA/JPL"
+    },
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/2023/09/p/i/a/0/PIA01492-1.jpg?fit=clip&h=2185&w=2188"
+  },
+  {
+    "id": "ceres",
+    "name": "Ceres",
+    "clue": "I am the dwarf planet in the asteroid belt.",
+    "fact": "Ceres was the first dwarf planet visited by a spacecraft.",
+    "category": "dwarf planet",
+    "family": "round",
+    "source": "https://science.nasa.gov/solar-system/",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia18/pia18923/PIA18923.jpg?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/photojournal/cratered-surface-of-ceres/",
+      "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA"
+    },
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia18/pia18923/PIA18923.jpg?fit=clip&h=150&w=150"
+  },
+  {
+    "id": "pluto",
+    "name": "Pluto",
+    "clue": "I am a dwarf planet with a large heart-shaped bright region.",
+    "fact": "Pluto has mountains made of water ice.",
+    "category": "dwarf planet",
+    "family": "round",
+    "source": "https://science.nasa.gov/solar-system/",
+    "photo": {
+      "url": "https://images-assets.nasa.gov/image/PIA19702/PIA19702~large.jpg?crop=faces%2Cfocalpoint&fit=clip&h=1920&w=1920",
+      "source": "https://science.nasa.gov/image-detail/amf-pia19702/",
+      "credit": "NASA/JHUAPL/SwRI"
+    },
+    "image": "https://images-assets.nasa.gov/image/PIA19702/PIA19702~large.jpg?crop=faces%2Cfocalpoint&fit=clip&h=1920&w=1920"
+  },
+  {
+    "id": "vesta",
+    "name": "Vesta",
+    "clue": "I am asteroid number 4, a small object orbiting the Sun.",
+    "fact": "Vesta was studied up close by NASA’s Dawn spacecraft.",
+    "category": "asteroid",
+    "family": "rock",
+    "source": "https://ssd.jpl.nasa.gov/sb/",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia14/pia14317/PIA14317.jpg?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/photojournal/full-frame-image-of-vesta/",
+      "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA"
+    },
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia14/pia14317/PIA14317.jpg?fit=clip&h=150&w=150"
+  }
+];
+if(typeof module!=='undefined')module.exports=SPACE_OBJECTS;
+
+'use strict';
+const SpaceGame=(function engine(){
+ const MAX_LIVES=5, MAX_HINTS=3, HINT_COST=5;
+ function rand(n,rng=globalThis.crypto){if(!Number.isInteger(n)||n<1||n>0x100000000)throw Error("Invalid random range");const v=new Uint32Array(1),limit=0x100000000-0x100000000%n;do{rng.getRandomValues(v)}while(v[0]>=limit);return v[0]%n}
+ function shuffle(list,rng){const a=list.slice();for(let i=a.length-1;i>0;i--){const j=rand(i+1,rng);[a[i],a[j]]=[a[j],a[i]]}return a}
+ function deck(objects){return objects.filter(o=>o.photo?.url&&o.photo?.source&&o.photo?.credit)}
+ function options(objects,o,rng){const pool=objects.filter(x=>x.id!==o.id);const different=shuffle(pool.filter(x=>x.category!==o.category),rng);const same=shuffle(pool.filter(x=>x.category===o.category),rng);return shuffle([o,...different.concat(same).slice(0,2)],rng).map(x=>x.id)}
+ function newRun(name,mode,type){return {name:name.trim().slice(0,24)||"Explorer",mode:mode==="challenge"?"challenge":"adventure",type:"photo",stars:0,earned:0,lives:5,hints:1,streak:0,bestStreak:0,seen:[],found:[],skipped:[],round:null,ended:false,finished:false}}
+ function next(run,objects,rng){if(run.ended||run.lives===0||run.round&&!run.round.solved)return false;const pool=deck(objects,run.type),left=pool.filter(o=>!run.seen.includes(o.id));if(!left.length){run.ended=true;run.finished=run.found.length===pool.length;run.round=null;return false}const o=shuffle(left,rng)[0];run.seen.push(o.id);run.round={id:o.id,options:options(pool,o,rng),wrong:[],hint:false,solved:false,gain:0,restored:false};return true}
+ function skip(run,objects,rng){const r=run.round;if(!r||r.solved||run.ended)return false;run.skipped??=[];if(!run.skipped.includes(r.id))run.skipped.push(r.id);run.round=null;next(run,objects,rng);return true}
+ function buy(run){if(run.ended||run.lives===0||run.hints>=MAX_HINTS||run.stars<HINT_COST)return false;run.stars-=HINT_COST;run.hints++;return true}
+ function hint(run){const r=run.round;if(!r||r.solved||r.hint||run.ended||run.lives===0||!run.hints)return false;run.hints--;r.hint=true;return true}
+ function guess(run,id){const r=run.round;if(!r||r.solved||run.ended||!run.lives||!r.options.includes(id)||r.wrong.includes(id))return "ignored";if(id!==r.id){r.wrong.push(id);run.lives--;run.streak=0;if(!run.lives&&run.mode==="challenge")run.ended=true;return "wrong"}r.solved=true;r.gain=3-r.wrong.length;run.stars+=r.gain;run.earned+=r.gain;run.found.push(r.id);if(!r.wrong.length){run.streak++;run.bestStreak=Math.max(run.bestStreak,run.streak);if(run.streak%5===0&&run.lives<MAX_LIVES){run.lives++;r.restored=true}}return "correct"}
+ function resume(run){if(run.mode!=="adventure"||run.lives!==0||run.ended)return false;run.lives=5;run.streak=0;return true}
+ function mask(s,name){return String(s).replace(new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g,"\\</main></body></html>"),"gi"),"This object")}
+ return {MAX_LIVES,MAX_HINTS,HINT_COST,rand,shuffle,deck,options,newRun,next,skip,buy,hint,guess,resume,mask};
+})();
+if(typeof module!=='undefined')module.exports=SpaceGame;
+if(typeof document!=='undefined'){const launch=()=>{try{(function browser(G,objects){
+ const $=id=>document.getElementById(id), key="space-shadows-v2", map=new Map(objects.map(o=>[o.id,o]));
+ let store={run:null,board:[],collections:{}}, available=true;
+ try{const raw=JSON.parse(localStorage.getItem(key));if(raw&&Array.isArray(raw.board)&&raw.collections&&typeof raw.collections==="object")store=raw}catch{available=false}
+ // Preserve compatible photo runs, archive retired mixed-deck runs rather than reusing their scores.
+ let run=store.run, view="start", imageReady=false, imageFailed=false, renderedId=null, loadToken=0, feedback="";
+ store.board=store.board.filter(x=>x&&typeof x.name==="string"&&Number.isFinite(x.stars));
+ if(run){const valid=typeof run.name==="string"&&Number.isInteger(run.lives)&&run.lives>=0&&run.lives<=5&&Number.isInteger(run.stars)&&run.stars>=0&&Number.isInteger(run.hints)&&run.hints>=0&&run.hints<=3&&run.type==="photo"&&Array.isArray(run.seen)&&Array.isArray(run.found)&&run.seen.every(id=>map.has(id))&&run.found.every(id=>map.has(id))&&(!run.round||map.has(run.round.id)&&run.round.options?.length===3&&run.round.options.every(id=>map.has(id)));if(!valid){store.retiredRun=run;run=null}else run.skipped??=[];}
+ text("catalog-count",objects.length+" space discoveries with real NASA photographs.");
+ const pages=["start","play","end","leaderboard","gallery"];
+ function save(){store.run=run;try{if(available)localStorage.setItem(key,JSON.stringify(store))}catch{available=false}$("storage-note").hidden=available}
+ function show(page){if(page!=="play"&&view==="play"){loadToken++;renderedId=null;imageReady=false;}view=page;for(const p of pages)$(p).hidden=p!==page;window.scrollTo(0,0)}
+ function text(id,value){$(id).textContent=value}
+ function update(){text("stars",run?.stars??0);if(!run)return;const n=G.deck(objects,run.type).length;text("hearts","♥".repeat(run.lives)+"♡".repeat(5-run.lives));text("lives",run.lives+" of 5 lives");text("hints",run.hints+"/3");text("streak",(run.streak%5)+"/5");text("player",run.name+" · "+(run.mode==="challenge"?"Challenge":"Adventure")+" · "+run.found.length+" discovered");text("progress-text",run.seen.length+" of "+n);$("progress").max=n;$("progress").value=run.seen.length}
+ function home(){show("start");$("continue").hidden=!run||run.ended;if(run)$("nickname").value=run.name;update()}
+ function start(mode){if(run&&!run.ended&&!confirm("Start a new run? Your discovery collection is kept, but this unfinished run will end."))return;if(run&&!run.ended)record();run=G.newRun($("nickname").value,mode,"photo");feedback="";renderedId=null;G.next(run,objects);save();render()}
+ function record(){if(!run||run.recorded)return;run.ended=true;run.recorded=true;if(!run.skipped?.length)store.board.push({name:run.name,mode:run.mode,type:run.type,stars:run.stars,found:run.found.length,streak:run.bestStreak,date:Date.now()});store.board.sort((a,b)=>b.stars-a.stars||b.found-a.found||b.streak-a.streak||a.date-b.date);store.board=store.board.slice(0,200);save()}
+ function collect(){const k=run.name.toLocaleLowerCase();if(!Object.prototype.hasOwnProperty.call(store.collections,k))Object.defineProperty(store.collections,k,{value:[],enumerable:true,writable:true,configurable:true});const a=store.collections[k];if(!a.includes(run.round.id))a.push(run.round.id)}
+ function end(){if(run.ended)record();show("end");update();text("end-title",run.finished?"You found them all!":run.mode==="adventure"&&!run.ended?"Time to recharge":run.skipped?.length&&!run.found.length?"Photos could not be loaded":"Great exploring!");text("end-message",run.stars+" stars · "+run.found.length+" discoveries · Best streak "+run.bestStreak+(run.skipped?.length?" · "+run.skipped.length+" unavailable photos skipped. This run is not ranked.":""));$("recover").hidden=run.ended||run.mode!=="adventure"||run.lives!==0}
+ function loadPhoto(q,o){
+  const token=++loadToken;imageReady=false;imageFailed=false;const img=$("object-image");img.hidden=true;img.removeAttribute("src");$("image-status").hidden=false;text("image-status","Loading space photograph…");text("photo-note","");
+  const loader=new Image();loader.referrerPolicy="no-referrer";
+  const isCurrent=()=>token===loadToken&&run?.round?.id===q.id;
+  const onFailure=()=>{if(!isCurrent()||imageReady||imageFailed)return;imageFailed=true;img.hidden=true;
+   if(q.solved){text("image-status","Photo is unavailable. You can continue to the next discovery.");render();return}
+   feedback="A photo was unavailable, so we skipped it. No hearts or stars lost.";G.skip(run,objects);save();render();
+  };
+  loader.onload=()=>{if(!isCurrent()||imageFailed)return;if(!loader.naturalWidth||!loader.naturalHeight){onFailure();return}imageReady=true;img.src=loader.src;img.hidden=false;$("image-status").hidden=true;render()};
+  loader.onerror=onFailure;loader.src=o.photo.url;
+  // Do not leave a child stuck on a stalled download. This is a network timeout, not a guessing timer.
+  setTimeout(()=>{if(isCurrent()&&!imageReady&&!imageFailed)onFailure()},15000);
+ }
+ function render(){if(!run){home();return}if(run.ended||!run.lives){end();return}if(!run.round){G.next(run,objects);save();if(run.ended){end();return}}const q=run.round,o=map.get(q.id);if(!o){home();return}show("play");update();
+ if(renderedId!==q.id){renderedId=q.id;loadPhoto(q,o)}
+ $("object-image").classList.toggle("mystery",!q.solved);$("object-image").alt=q.solved?"Photograph of "+o.name:"Mystery space photograph";text("question",q.solved?"Yes! It is "+o.name+".":"What is this space object?");if(imageReady)text("photo-note","Real space photograph · color may be scientifically processed.");
+ const host=$("answers");host.replaceChildren();for(const id of q.options){const b=document.createElement("button");b.className="answer";b.textContent=map.get(id).name;b.disabled=!imageReady||q.solved||q.wrong.includes(id);if(q.solved&&id===q.id)b.classList.add("correct");b.onclick=()=>{if(!imageReady)return;const outcome=G.guess(run,id);if(outcome==="correct"){collect();feedback="+"+q.gain+" stars"+(q.restored?" · +1 heart!":"")}else if(outcome==="wrong")feedback="Not this one. Try another. −1 heart.";save();render()};host.append(b)}
+ text("message",q.solved?"+"+q.gain+" stars"+(q.restored?" · +1 heart restored!":""):feedback|| (q.wrong.length?"Not this one. Try another.":"Choose an answer when you're ready."));$("clue").hidden=!q.hint||q.solved;text("clue","Hint: "+G.mask(o.clue,o.name));$("fact").hidden=!q.solved;text("fact",o.fact);$("credit").hidden=!q.solved||!o.photo;if(o.photo){$("credit").href=o.photo.source;text("credit","Photo: "+o.photo.credit)}$("clue-button").disabled=!imageReady||q.solved||q.hint||run.hints===0;$("buy").disabled=!imageReady||run.stars<G.HINT_COST||run.hints>=G.MAX_HINTS;$("next").disabled=!q.solved;
+ }
+ function ranks(){show("leaderboard");const items=store.board.filter(x=>x.type==="photo"&&x.mode===$("rank-mode").value);const host=$("ranks");host.replaceChildren();const best=new Set();for(const a of items){const k=a.name.toLocaleLowerCase();if(best.has(k))continue;best.add(k);const li=document.createElement("li");li.textContent=a.name+" — "+a.stars+" ★ · "+a.found+" discoveries";host.append(li);if(best.size>=20)break}if(!best.size){const li=document.createElement("li");li.textContent="No finished runs yet.";host.append(li)}}
+ function gallery(){show("gallery");const name=run?.name||$("nickname").value.trim()||"Explorer";const ids=(Object.prototype.hasOwnProperty.call(store.collections,name.toLocaleLowerCase())?store.collections[name.toLocaleLowerCase()]:[]).filter(id=>map.has(id));text("gallery-info",name+" · "+ids.length+" discoveries");const host=$("gallery-list");host.replaceChildren();for(const id of ids){const o=map.get(id);if(!o)continue;const card=document.createElement("article");const h=document.createElement("h3");h.textContent=o.name;card.append(h);if(o.photo){const img=document.createElement("img");img.src=o.photo.url;img.alt=o.name;img.loading="lazy";img.referrerPolicy="no-referrer";img.onerror=()=>card.remove();card.append(img);const a=document.createElement("a");a.href=o.photo.source;a.target="_blank";a.rel="noopener noreferrer";a.textContent=o.photo.credit;card.append(a)}const p=document.createElement("p");p.textContent=o.fact;card.append(p);host.append(card)}}
+ $("adventure").onclick=()=>start("adventure");$("challenge").onclick=()=>start("challenge");$("continue").onclick=()=>{renderedId=null;feedback="";render()};$("home").onclick=home;$("rank").onclick=ranks;$("collection").onclick=gallery;$("rank-mode").onchange=ranks;
+ $("buy").onclick=()=>{if(imageReady&&G.buy(run)){feedback="One hint added. −"+G.HINT_COST+" stars.";save();render()}};$("clue-button").onclick=()=>{if(imageReady&&G.hint(run)){save();render()}};$("next").onclick=()=>{if(!run.round?.solved)return;feedback="";G.next(run,objects);save();render()};$("recover").onclick=()=>{if(G.resume(run)){feedback="Five hearts restored. Keep exploring!";save();render()}};$("finish").onclick=()=>{if(confirm("End this run and save your score?")){record();end()}};$("new-game").onclick=home;
+ save();if(run&&!run.ended)render();else home();
+ for(const id of ['home','rank','collection','adventure','challenge','continue'])$(id).disabled=false;
+ $('boot-status').hidden=true;
+})(SpaceGame,SPACE_OBJECTS);}catch(e){console.error('Space Shadows startup failed',e);const el=document.getElementById('boot-status');if(el){el.hidden=false;el.textContent='Game could not start. Please reload this page.';}}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',launch,{once:true});else launch();}
+
+
+(function retireOldCache(){if(!('serviceWorker' in navigator))return;navigator.serviceWorker.getRegistration(location.href).then(reg=>{if(reg&&new URL(reg.scope).pathname.endsWith('/space-shadows/'))return reg.unregister()}).catch(()=>{});if('caches' in window)caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('space-shadows-')).map(k=>caches.delete(k)))).catch(()=>{});})();
+</script></body></html>
