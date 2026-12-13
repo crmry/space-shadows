@@ -1,12 +1,9 @@
-# Space Shadows v2.1.1 — real photos only
+# Space Shadows v2.2 — real photographs
 
 Play: https://crmry.github.io/space-shadows/
 
-- The active catalog contains 12 NASA-photo-backed objects. The 488 unillustrated entries, the mixed text deck and all drawing-based questions have been removed from gameplay. Old SVG assets remain in repository history and the legacy folder, but are not used. Photos display in color for visual recognition; some astronomical imagery is scientifically processed or false color.
-- Every question has exactly three choices. Answers and hint purchases stay disabled until the photograph loads. Failed or stalled image downloads skip the question with no new heart, star or hint charge; no text-question substitution. Runs with skipped photos are not ranked.
-- First/second/third attempt: 3/2/1 stars. Wrong answer: lose one heart. Five consecutive first-try correct answers restore one heart (max five). Start with one free text hint. Buy one for five stars; max three stored, one per question.
-- Adventure: restore five hearts on depletion. Challenge: zero hearts ends the run. Leaderboard ranks unspent stars; local to this browser. Discovery collection and saved photo runs remain available; old mixed-deck runs are archived locally and their leaderboard scores excluded.
-- Photos are hosted by NASA, so connectivity is needed for image loading. No timer for guesses. No animations, sounds or flashing. Trivia is limited to two sentences.
-- Sources: CREDITS.md. Run `node test.js` for rule checks. GitHub Pages: main / root.
-
-- Published index.html embeds game code, catalog and styles to prevent mixed asset versions. Legacy service workers are retired. Separate JS/CSS files are retained for maintenance; update the embedded page whenever they change. Local saved data remains intact.
+- 49 active photo-backed discoveries; 37 new NASA/Hubble image references. The original 500-object catalog remains in Git history. No drawings or text-only questions. Some images are scientific mosaics or close-ups; some verified links are thumbnails. Images are hosted remotely.
+- Three choices, with same-category alternatives preferred. Failed image loads skip without penalty; skipped-photo runs are unranked.
+- Five lives, 3/2/1 stars for correct answers, one life lost for a wrong guess, one life restored every five consecutive first-try correct answers. One initial hint, 5 stars per additional hint, at most 3 stored and one per question. Adventure and Challenge modes; local scores and collections. Existing compatible runs can continue; earlier catalog runs are not ranked against the larger deck. Historical scores remain in storage.
+- Self-contained HTML embeds game, styles and data; source files maintained in sync. No service worker cache. Run node test.js for engine checks.
+- Credits: CREDITS.md. Real images require connectivity. No on-device testing of this release yet.

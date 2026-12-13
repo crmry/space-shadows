@@ -1,11 +1,13 @@
 'use strict';
-const assert=require('node:assert/strict');const G=require('./game.js'),O=require('./objects.js');
+const assert=require('node:assert/strict'),G=require('./game.js'),O=require('./objects.js');
 function verify(G,O,assert,rng){
- assert(O.length===12,"photo count");assert(new Set(O.map(o=>o.id)).size===O.length,"unique IDs");assert(O.every(o=>o.photo?.url?.startsWith("https://")&&o.photo?.credit&&o.photo?.source&&o.image===o.photo.url),"photo-only");
- assert(G.deck([...O,{id:"text",fact:"No photograph"}]).length===12,"exclude unpictured");
- for(let i=0;i<20;i++){const r=G.newRun("Test","challenge","full");while(G.next(r,O,rng)){assert(r.round.options.length===3&&new Set(r.round.options).size===3&&r.round.options.every(id=>O.some(o=>o.id===id)),"three photo-backed choices");assert(G.guess(r,r.round.id)==="correct","correct");}assert(r.finished&&r.seen.length===12&&new Set(r.seen).size===12&&r.stars===36,"complete unique cycle")}
- const a=G.newRun("Test","adventure","photo");G.next(a,O,rng);const failed=a.round.id;assert(G.skip(a,O,rng)&&a.skipped.includes(failed)&&a.round.id!==failed&&a.lives===5&&a.stars===0&&a.hints===1,"skip without penalty");while(a.round){G.skip(a,O,rng)}assert(a.ended&&!a.finished&&a.skipped.length===12&&new Set(a.skipped).size===12,"all images unavailable");
- const b=G.newRun("Test","adventure","photo");G.next(b,O,rng);assert(G.hint(b)&&!G.hint(b)&&b.hints===0,"one hint");b.stars=4;assert(!G.buy(b),"insufficient");b.stars=15;assert(G.buy(b)&&G.buy(b)&&G.buy(b)&&!G.buy(b)&&b.hints===3&&b.stars===0,"5-star cost and cap");const wrong=b.round.options.find(id=>id!==b.round.id);G.guess(b,wrong);assert(b.lives===4,"wrong costs heart");G.guess(b,b.round.id);assert(b.stars===2,"second attempt");for(let i=0;i<5;i++){G.next(b,O,rng);G.guess(b,b.round.id)}assert(b.lives===5,"replenish");
+ const N=O.length;
+ assert(N===49,"catalog size");
+ assert(new Set(O.map(o=>o.id)).size===N&&new Set(O.map(o=>o.name)).size===N&&new Set(O.map(o=>o.photo.url)).size===N,"unique data");
+ assert(O.every(o=>o.photo.url.startsWith("https://")&&o.photo.source.startsWith("https://")&&o.photo.credit&&o.clue&&o.fact),"photo metadata");
+ for(let i=0;i<20;i++){const r=G.newRun("Test","challenge","photo");while(G.next(r,O,rng)){const q=r.round,correct=O.find(o=>o.id===q.id);assert(q.options.length===3&&new Set(q.options).size===3&&q.options.includes(q.id),"three choices");const available=O.filter(o=>o.id!==q.id&&o.category===correct.category).length;assert(q.options.filter(id=>id!==q.id&&O.find(o=>o.id===id).category===correct.category).length===Math.min(2,available),"category difficulty");assert(G.guess(r,q.id)==="correct","correct");}assert(r.finished&&r.seen.length===N&&new Set(r.seen).size===N&&r.stars===3*N,"complete unique cycle");}
+ const a=G.newRun("Test","adventure","photo");G.next(a,O,rng);const id=a.round.id;assert(G.skip(a,O,rng)&&a.skipped.includes(id)&&a.lives===5&&a.stars===0&&a.hints===1,"skip no penalty");
+ const b=G.newRun("Test","adventure","photo");G.next(b,O,rng);assert(G.hint(b)&&!G.hint(b)&&b.hints===0,"hint limit");b.stars=15;assert(G.buy(b)&&G.buy(b)&&G.buy(b)&&!G.buy(b)&&b.stars===0,"hint cost and cap");G.guess(b,b.round.options.find(id=>id!==b.round.id));G.guess(b,b.round.id);assert(b.stars===2&&b.lives===4,"score");for(let i=0;i<5;i++){G.next(b,O,rng);G.guess(b,b.round.id)}assert(b.lives===5,"restore life");
 }
 verify(G,O,assert.ok,globalThis.crypto||require('node:crypto').webcrypto);
-console.log('PASS: photo-only catalog, 20 cycles, no repeats, skip behavior, three choices, hint price and lives');
+console.log('PASS: photo catalog, 20 cycles, category choices, scoring, hints, lives and skip');

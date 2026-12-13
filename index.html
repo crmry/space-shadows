@@ -5,15 +5,16 @@
 
 #image-status{color:white;text-align:center;font-size:1.1rem;padding:12px}
 </style></head><body><main class="game">
-<header class="header"><div><p class="eyebrow">EXPLORE THE UNIVERSE · V2.1.1</p><h1>Space Shadows</h1></div><div class="stars" aria-label="Spendable stars">★ <strong id="stars">0</strong></div></header>
+<header class="header"><div><p class="eyebrow">EXPLORE THE UNIVERSE · V2.2</p><h1>Space Shadows</h1></div><div class="stars" aria-label="Spendable stars">★ <strong id="stars">0</strong></div></header>
 <nav class="tabs"><button disabled id="home" class="secondary">Home</button><button disabled id="rank" class="secondary">Leaderboard</button><button disabled id="collection" class="secondary">Collection</button></nav>
 <p id="boot-status" class="notice" role="status">Starting game…</p><noscript><p>Please enable JavaScript in your browser to play.</p></noscript><p id="storage-note" class="notice" hidden>Progress cannot be saved in this browser.</p>
-<section id="start"><h2>Ready, space explorer?</h2><label for="nickname">Your nickname</label><input id="nickname" maxlength="24" placeholder="Explorer" autocomplete="off"><p id="catalog-count" class="notice">12 space discoveries with real NASA photographs.</p><button disabled id="adventure" class="next">Adventure mode</button><p>Continue exploring when hearts run out.</p><button disabled id="challenge" class="next">Challenge mode</button><p>Highest remaining stars wins. Zero hearts ends the run.</p><button disabled id="continue" class="secondary" hidden>Resume saved run</button><details><summary>How to play</summary><p>Three choices. First, second and third attempts earn 3, 2 and 1 star. Each wrong answer costs a heart. Five first-try correct answers in a row restore a heart. Begin with one hint; buy another for five stars, up to three stored. One text hint per question. Every question has a real photograph. If a photo cannot load, the game skips it without charging a heart, star or hint. No timer.</p></details></section>
+<section id="start"><h2>Ready, space explorer?</h2><label for="nickname">Your nickname</label><input id="nickname" maxlength="24" placeholder="Explorer" autocomplete="off"><p id="catalog-count" class="notice">49 space discoveries with real NASA photographs.</p><button disabled id="adventure" class="next">Adventure mode</button><p>Continue exploring when hearts run out.</p><button disabled id="challenge" class="next">Challenge mode</button><p>Highest remaining stars wins. Zero hearts ends the run.</p><button disabled id="continue" class="secondary" hidden>Resume saved run</button><details><summary>How to play</summary><p>Three choices. First, second and third attempts earn 3, 2 and 1 star. Each wrong answer costs a heart. Five first-try correct answers in a row restore a heart. Begin with one hint; buy another for five stars, up to three stored. One text hint per question. Every question has a real photograph. If a photo cannot load, the game skips it without charging a heart, star or hint. No timer.</p></details></section>
 <section id="play" hidden><div class="hud"><div><span id="hearts" class="hearts"></span><small id="lives"></small></div><div><strong id="hints"></strong><small>Hints available</small></div><div><strong id="streak"></strong><small>Streak / 5</small></div></div><p id="player" class="notice"></p><div class="progress-row"><span id="progress-text"></span><progress id="progress"></progress></div><h2 id="question">What is this space object?</h2><div id="photo-box" class="picture photo"><img id="object-image" alt="Mystery space photograph" referrerpolicy="no-referrer" draggable="false"><p id="image-status" role="status" hidden>Loading space photograph…</p></div><p id="photo-note" class="notice"></p><div id="answers" class="answers"></div><div class="help"><button id="clue-button" class="secondary">Use text hint</button><button id="buy" class="secondary">Buy hint · 5 ★</button></div><div class="info" aria-live="polite"><p id="message"></p><p id="clue" hidden></p><p id="fact" hidden></p><a id="credit" target="_blank" rel="noopener noreferrer" hidden></a></div><button id="next" class="next" disabled>Next discovery</button><button id="finish" class="secondary wide">End run and save score</button></section>
 <section id="end" hidden><h2 id="end-title"></h2><p id="end-message"></p><button id="recover" class="next" hidden>Restore 5 hearts and continue</button><button id="new-game" class="secondary wide">Back to home</button></section>
 <section id="leaderboard" hidden><h2>Space Explorers</h2><p class="notice">Real-photo collection</p><label for="rank-mode">Mode</label><select id="rank-mode"><option value="challenge">Challenge</option><option value="adventure">Adventure</option></select><ol id="ranks"></ol><p class="notice">Scores are stored only on this browser. Rankings use unspent stars.</p></section>
 <section id="gallery" hidden><h2>Discovery collection</h2><p id="gallery-info" class="notice"></p><div id="gallery-list"></div></section>
-<footer>Take your time. No timer, sounds or flashing.<br><a href="CREDITS.md">Image credits and sources</a></footer></main><script>/* Photo-only educational collection. See CREDITS.md. */
+<footer>Take your time. No timer, sounds or flashing.<br><a href="CREDITS.md">Image credits and sources</a></footer></main><script>
+/* Real-photo educational collection. See CREDITS.md. */
 const SPACE_OBJECTS=[
   {
     "id": "sun",
@@ -194,6 +195,561 @@ const SPACE_OBJECTS=[
       "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA"
     },
     "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia14/pia14317/PIA14317.jpg?fit=clip&h=150&w=150"
+  },
+  {
+    "id": "crab-nebula-m1",
+    "name": "Crab Nebula (M1)",
+    "clue": "My glowing gas is the remains of a stellar explosion seen from Earth in 1054.",
+    "fact": "This nebula is the remnant of a star that exploded in 1054.",
+    "image": "https://science.nasa.gov/wp-content/uploads/2023/04/hubble_crabnebula-jpg.webp",
+    "category": "nebula",
+    "family": "nebula",
+    "source": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/",
+    "photo": {
+      "url": "https://science.nasa.gov/wp-content/uploads/2023/04/hubble_crabnebula-jpg.webp",
+      "source": "https://science.nasa.gov/image-detail/8x10-ai-3/",
+      "credit": "NASA, ESA, J. Hester and A. Loll (Arizona State University)"
+    }
+  },
+  {
+    "id": "messier-2",
+    "name": "Messier 2",
+    "clue": "I am a globular star cluster in Aquarius.",
+    "fact": "This globular cluster contains more than 150,000 stars.",
+    "image": "https://science.nasa.gov/wp-content/uploads/2023/04/m2-jpg.webp",
+    "category": "star cluster",
+    "family": "cluster",
+    "source": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/",
+    "photo": {
+      "url": "https://science.nasa.gov/wp-content/uploads/2023/04/m2-jpg.webp",
+      "source": "https://science.nasa.gov/image-detail/m2/",
+      "credit": "NASA, ESA, STScI and A. Sarajedini (University of Florida)"
+    }
+  },
+  {
+    "id": "messier-3",
+    "name": "Messier 3",
+    "clue": "I am a globular cluster in Canes Venatici.",
+    "fact": "This cluster contains hundreds of thousands of stars.",
+    "image": "https://science.nasa.gov/wp-content/uploads/2023/04/m3-jpg.webp",
+    "category": "star cluster",
+    "family": "cluster",
+    "source": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/",
+    "photo": {
+      "url": "https://science.nasa.gov/wp-content/uploads/2023/04/m3-jpg.webp",
+      "source": "https://science.nasa.gov/image-detail/m3/",
+      "credit": "NASA, ESA, STScI and A. Sarajedini (University of Florida)"
+    }
+  },
+  {
+    "id": "messier-4",
+    "name": "Messier 4",
+    "clue": "I am a globular cluster near Antares in Scorpius.",
+    "fact": "This ancient globular cluster is one of the closest to Earth.",
+    "image": "https://science.nasa.gov/wp-content/uploads/2023/04/potw1236a-jpg.webp",
+    "category": "star cluster",
+    "family": "cluster",
+    "source": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/",
+    "photo": {
+      "url": "https://science.nasa.gov/wp-content/uploads/2023/04/potw1236a-jpg.webp",
+      "source": "https://science.nasa.gov/image-detail/ancient-orbs-2/",
+      "credit": "ESA/Hubble & NASA"
+    }
+  },
+  {
+    "id": "messier-5",
+    "name": "Messier 5",
+    "clue": "I am an ancient globular cluster in Serpens.",
+    "fact": "Many of its stars formed more than 12 billion years ago.",
+    "image": "https://science.nasa.gov/wp-content/uploads/2023/04/potw1118a-jpg.webp",
+    "category": "star cluster",
+    "family": "cluster",
+    "source": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/",
+    "photo": {
+      "url": "https://science.nasa.gov/wp-content/uploads/2023/04/potw1118a-jpg.webp",
+      "source": "https://science.nasa.gov/image-detail/breathing-new-life-into-an-old-cluster/",
+      "credit": "ESA/Hubble & NASA"
+    }
+  },
+  {
+    "id": "hercules-globular-cluster-m13",
+    "name": "Hercules Globular Cluster (M13)",
+    "clue": "Edmond Halley discovered me in Hercules in 1714.",
+    "fact": "Edmond Halley discovered this globular cluster in 1714.",
+    "image": "https://science.nasa.gov/wp-content/uploads/2023/04/m13-xlarge_web-jpg.webp",
+    "category": "star cluster",
+    "family": "cluster",
+    "source": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/",
+    "photo": {
+      "url": "https://science.nasa.gov/wp-content/uploads/2023/04/m13-xlarge_web-jpg.webp",
+      "source": "https://science.nasa.gov/image-detail/m13-xlarge_web/",
+      "credit": "NASA, ESA, and the Hubble Heritage Team (STScI/AURA); acknowledgment C. Bailyn, W. Lewin, A. Sarajedini and W. van Altena"
+    }
+  },
+  {
+    "id": "eagle-nebula-m16",
+    "name": "Eagle Nebula (M16)",
+    "clue": "I contain the famous Pillars of Creation.",
+    "fact": "New stars form inside the famous Pillars of Creation.",
+    "image": "https://science.nasa.gov/wp-content/uploads/2023/07/38006201014-dea5f67b3f-o.png",
+    "category": "nebula",
+    "family": "nebula",
+    "source": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/",
+    "photo": {
+      "url": "https://science.nasa.gov/wp-content/uploads/2023/07/38006201014-dea5f67b3f-o.png",
+      "source": "https://science.nasa.gov/image-detail/38006201014-dea5f67b3f-o/",
+      "credit": "NASA, ESA, and the Hubble Heritage Team (STScI/AURA)"
+    }
+  },
+  {
+    "id": "omega-nebula-m17",
+    "name": "Omega Nebula (M17)",
+    "clue": "I am also called the Swan Nebula.",
+    "fact": "New stars are forming within this glowing cloud of gas and dust.",
+    "image": "https://science.nasa.gov/wp-content/uploads/2023/04/m17-full_jpg-jpg.webp",
+    "category": "nebula",
+    "family": "nebula",
+    "source": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/",
+    "photo": {
+      "url": "https://science.nasa.gov/wp-content/uploads/2023/04/m17-full_jpg-jpg.webp",
+      "source": "https://science.nasa.gov/image-detail/idl-tiff-file-18/",
+      "credit": "NASA, H. Ford (JHU), G. Illingworth (UCSC/LO), M. Clampin (STScI), G. Hartig (STScI), the ACS Science Team and ESA"
+    }
+  },
+  {
+    "id": "trifid-nebula-m20",
+    "name": "Trifid Nebula (M20)",
+    "clue": "Dark dust lanes divide my bright region into three parts.",
+    "fact": "Dark dust lanes divide the bright nebula into three sections.",
+    "image": "https://science.nasa.gov/wp-content/uploads/2023/04/trifid-neb-full_jpg-jpg.webp",
+    "category": "nebula",
+    "family": "nebula",
+    "source": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/",
+    "photo": {
+      "url": "https://science.nasa.gov/wp-content/uploads/2023/04/trifid-neb-full_jpg-jpg.webp",
+      "source": "https://science.nasa.gov/image-detail/idl-tiff-file-19/",
+      "credit": "NASA, ESA and the Hubble Heritage Team (AURA/STScI); acknowledgment F. Yusef-Zadeh (Northwestern University)"
+    }
+  },
+  {
+    "id": "messier-22",
+    "name": "Messier 22",
+    "clue": "I am a bright globular cluster in Sagittarius, roughly 10,000 light-years away.",
+    "fact": "This densely packed star cluster is about 10,000 light-years from Earth.",
+    "image": "https://science.nasa.gov/wp-content/uploads/2023/04/potw1514a-jpg.webp",
+    "category": "star cluster",
+    "family": "cluster",
+    "source": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/",
+    "photo": {
+      "url": "https://science.nasa.gov/wp-content/uploads/2023/04/potw1514a-jpg.webp",
+      "source": "https://science.nasa.gov/image-detail/the-crammed-centre-of-messier-22-2/",
+      "credit": "ESA/Hubble & NASA"
+    }
+  },
+  {
+    "id": "dumbbell-nebula-m27",
+    "name": "Dumbbell Nebula (M27)",
+    "clue": "My two bright lobes resemble a weight used for exercise.",
+    "fact": "This planetary nebula formed from material shed by a dying star.",
+    "image": "https://science.nasa.gov/wp-content/uploads/2023/04/opo0306a-jpg.webp",
+    "category": "nebula",
+    "family": "nebula",
+    "source": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/",
+    "photo": {
+      "url": "https://science.nasa.gov/wp-content/uploads/2023/04/opo0306a-jpg.webp",
+      "source": "https://science.nasa.gov/image-detail/close-up-of-m27-the-dumbbell-nebula/",
+      "credit": "NASA/ESA and the Hubble Heritage Team (STScI/AURA)"
+    }
+  },
+  {
+    "id": "messier-28",
+    "name": "Messier 28",
+    "clue": "I am a globular cluster in Sagittarius containing a pulsar that spins in milliseconds.",
+    "fact": "This globular cluster contains a rapidly spinning neutron star called a pulsar.",
+    "image": "https://science.nasa.gov/wp-content/uploads/2023/04/m28-jpg.webp",
+    "category": "star cluster",
+    "family": "cluster",
+    "source": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/",
+    "photo": {
+      "url": "https://science.nasa.gov/wp-content/uploads/2023/04/m28-jpg.webp",
+      "source": "https://science.nasa.gov/image-detail/m28/",
+      "credit": "NASA, ESA, STScI, R. Buonanno, K. Gebhardt, J. Grindlay and F. Ferraro"
+    }
+  },
+  {
+    "id": "messier-30",
+    "name": "Messier 30",
+    "clue": "I am an ancient globular cluster in Capricornus.",
+    "fact": "This ancient star cluster is about 90 light-years across.",
+    "image": "https://science.nasa.gov/wp-content/uploads/2023/04/heic0918a-jpg.webp",
+    "category": "star cluster",
+    "family": "cluster",
+    "source": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/",
+    "photo": {
+      "url": "https://science.nasa.gov/wp-content/uploads/2023/04/heic0918a-jpg.webp",
+      "source": "https://science.nasa.gov/image-detail/acs-image-of-messier-30/",
+      "credit": "NASA/ESA"
+    }
+  },
+  {
+    "id": "andromeda-galaxy-m31",
+    "name": "Andromeda Galaxy (M31)",
+    "clue": "I am the nearest large spiral galaxy to the Milky Way.",
+    "fact": "This is the nearest large spiral galaxy to our Milky Way. Hubble photographed part of its vast disk.",
+    "image": "https://science.nasa.gov/wp-content/uploads/2023/04/hs-2015-02-a-hires_jpg-jpg.webp",
+    "category": "galaxy",
+    "family": "spiral",
+    "source": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/",
+    "photo": {
+      "url": "https://science.nasa.gov/wp-content/uploads/2023/04/hs-2015-02-a-hires_jpg-jpg.webp",
+      "source": "https://science.nasa.gov/image-detail/hs-2015-02-a-hires_jpg/",
+      "credit": "NASA, ESA, J. Dalcanton, B.F. Williams and L.C. Johnson (University of Washington), PHAT team and R. Gendler"
+    }
+  },
+  {
+    "id": "triangulum-galaxy-m33",
+    "name": "Triangulum Galaxy (M33)",
+    "clue": "I am the third-largest galaxy in our Local Group.",
+    "fact": "This spiral galaxy is the third-largest member of the Local Group.",
+    "image": "https://science.nasa.gov/wp-content/uploads/2023/04/heic1901a-jpg.webp",
+    "category": "galaxy",
+    "family": "spiral",
+    "source": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/",
+    "photo": {
+      "url": "https://science.nasa.gov/wp-content/uploads/2023/04/heic1901a-jpg.webp",
+      "source": "https://science.nasa.gov/image-detail/the-sharpest-view-ever-of-the-triangulum-galaxy/",
+      "credit": "NASA, ESA, M. Durbin, J. Dalcanton and B.F. Williams (University of Washington)"
+    }
+  },
+  {
+    "id": "orion-nebula-m42",
+    "name": "Orion Nebula (M42)",
+    "clue": "I glow in the sword of a famous hunter constellation.",
+    "fact": "This glowing nebula is a nursery where new stars are forming.",
+    "image": "https://science.nasa.gov/wp-content/uploads/2023/04/orion-nebula-xlarge_web-jpg.webp",
+    "category": "nebula",
+    "family": "nebula",
+    "source": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/",
+    "photo": {
+      "url": "https://science.nasa.gov/wp-content/uploads/2023/04/orion-nebula-xlarge_web-jpg.webp",
+      "source": "https://science.nasa.gov/image-detail/orion-nebula-xlarge_web/",
+      "credit": "NASA, ESA, M. Robberto (STScI/ESA) and Hubble Space Telescope Orion Treasury Project Team"
+    }
+  },
+  {
+    "id": "mairan-s-nebula-m43",
+    "name": "Mairan’s Nebula (M43)",
+    "clue": "A dark dust lane separates me from the main Orion Nebula.",
+    "fact": "A dust lane separates this glowing region from the main Orion Nebula.",
+    "image": "https://science.nasa.gov/wp-content/uploads/2023/04/heic0601c-jpg.webp",
+    "category": "nebula",
+    "family": "nebula",
+    "source": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/",
+    "photo": {
+      "url": "https://science.nasa.gov/wp-content/uploads/2023/04/heic0601c-jpg.webp",
+      "source": "https://science.nasa.gov/image-detail/heic0601c/",
+      "credit": "NASA, ESA, M. Robberto (STScI/ESA) and Hubble Space Telescope Orion Treasury Project Team"
+    }
+  },
+  {
+    "id": "miranda",
+    "name": "Miranda",
+    "clue": "I orbit Uranus and have a patchwork surface.",
+    "fact": "Miranda has enormous cliffs and a patchwork surface.",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia02/pia02217/PIA02217.jpg?fit=clip&h=150&w=150",
+    "category": "moon",
+    "family": "round",
+    "source": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia02/pia02217/PIA02217.jpg?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/photojournal/miranda/",
+      "credit": "NASA/JPL"
+    }
+  },
+  {
+    "id": "charon",
+    "name": "Charon",
+    "clue": "I am the largest moon of Pluto.",
+    "fact": "Charon is Pluto’s largest moon.",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia19/pia19968/PIA19968.jpg?fit=clip&h=150&w=150",
+    "category": "moon",
+    "family": "round",
+    "source": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia19/pia19968/PIA19968.jpg?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/photojournal/charon-in-enhanced-color/",
+      "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute"
+    }
+  },
+  {
+    "id": "io",
+    "name": "Io",
+    "clue": "I orbit Jupiter and have many active volcanoes.",
+    "fact": "Io has many active volcanoes.",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia02/pia02308/PIA02308.jpg?fit=clip&h=150&w=150",
+    "category": "moon",
+    "family": "round",
+    "source": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia02/pia02308/PIA02308.jpg?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/photojournal/global-image-of-io-true-color/",
+      "credit": "NASA/JPL/University of Arizona"
+    }
+  },
+  {
+    "id": "phobos",
+    "name": "Phobos",
+    "clue": "I am the larger of the two moons of Mars.",
+    "fact": "Phobos is the larger of Mars’s two moons.",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia04/pia04521/PIA04521.jpg?fit=clip&h=150&w=150",
+    "category": "moon",
+    "family": "rock",
+    "source": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia04/pia04521/PIA04521.jpg?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/photojournal/martian-moon-phobos/",
+      "credit": "NASA/JPL/Malin Space Science Systems"
+    }
+  },
+  {
+    "id": "deimos",
+    "name": "Deimos",
+    "clue": "I am the smaller of the two moons of Mars.",
+    "fact": "Deimos is the smaller of Mars’s two moons.",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia08/pia08667/PIA08667.jpg?fit=clip&h=150&w=150",
+    "category": "moon",
+    "family": "rock",
+    "source": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia08/pia08667/PIA08667.jpg?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/photojournal/pj-deimos/",
+      "credit": "NASA/JPL/Malin Space Science Systems"
+    }
+  },
+  {
+    "id": "callisto",
+    "name": "Callisto",
+    "clue": "I orbit Jupiter and have a heavily cratered surface.",
+    "fact": "Callisto is covered with many impact craters.",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia03/pia03456/PIA03456.jpg?fit=clip&h=150&w=150",
+    "category": "moon",
+    "family": "round",
+    "source": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia03/pia03456/PIA03456.jpg?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/photojournal/global-callisto-in-color/",
+      "credit": "NASA/JPL/DLR"
+    }
+  },
+  {
+    "id": "enceladus",
+    "name": "Enceladus",
+    "clue": "I orbit Saturn and spray water-rich material into space.",
+    "fact": "Enceladus sprays water-rich material into space from cracks near its south pole.",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia06/pia06254/PIA06254.jpg?fit=clip&h=150&w=150",
+    "category": "moon",
+    "family": "round",
+    "source": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia06/pia06254/PIA06254.jpg?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/photojournal/zooming-in-on-enceladus-mosaic/",
+      "credit": "NASA/JPL/Space Science Institute"
+    }
+  },
+  {
+    "id": "tethys",
+    "name": "Tethys",
+    "clue": "I am a natural moon of Saturn.",
+    "fact": "Tethys is a natural satellite of Saturn. A natural satellite travels around another space object.",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia07/pia07738/PIA07738.jpg?fit=clip&h=150&w=150",
+    "category": "moon",
+    "family": "round",
+    "source": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia07/pia07738/PIA07738.jpg?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/photojournal/tethys-in-full-view/",
+      "credit": "NASA/JPL/Space Science Institute"
+    }
+  },
+  {
+    "id": "dione",
+    "name": "Dione",
+    "clue": "I am a natural moon of Saturn.",
+    "fact": "Dione is a natural satellite of Saturn. A natural satellite travels around another space object.",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia07/pia07746/PIA07746.jpg?fit=clip&h=150&w=150",
+    "category": "moon",
+    "family": "round",
+    "source": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia07/pia07746/PIA07746.jpg?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/photojournal/dione-in-full-view/",
+      "credit": "NASA/JPL/Space Science Institute"
+    }
+  },
+  {
+    "id": "phoebe",
+    "name": "Phoebe",
+    "clue": "I am a natural moon of Saturn.",
+    "fact": "Phoebe is a natural satellite of Saturn. A natural satellite travels around another space object.",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia06/pia06064/PIA06064.jpg?fit=clip&h=150&w=150",
+    "category": "moon",
+    "family": "rock",
+    "source": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia06/pia06064/PIA06064.jpg?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/photojournal/the-face-of-phoebe/",
+      "credit": "NASA/JPL/Space Science Institute"
+    }
+  },
+  {
+    "id": "mimas",
+    "name": "Mimas",
+    "clue": "I orbit Saturn and have a very large crater.",
+    "fact": "Mimas has a huge crater called Herschel.",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia12/pia12568/PIA12568.jpg?fit=clip&h=150&w=150",
+    "category": "moon",
+    "family": "round",
+    "source": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia12/pia12568/PIA12568.jpg?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/photojournal/examining-herschel-crater/",
+      "credit": "NASA/JPL/Space Science Institute"
+    }
+  },
+  {
+    "id": "ganymede",
+    "name": "Ganymede",
+    "clue": "I orbit Jupiter and am the largest moon in the solar system.",
+    "fact": "Ganymede is the largest moon in our solar system.",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia24/pia24681/jpeg/PIA24681.jpg?fit=clip&h=150&w=150",
+    "category": "moon",
+    "family": "round",
+    "source": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia24/pia24681/jpeg/PIA24681.jpg?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/photojournal/junos-ganymede-close-up/",
+      "credit": "NASA/JPL-Caltech/SwRI/MSSS"
+    }
+  },
+  {
+    "id": "triton",
+    "name": "Triton",
+    "clue": "I orbit Neptune backwards compared with its rotation.",
+    "fact": "Triton orbits Neptune in the opposite direction to Neptune’s rotation.",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia02/pia02214/PIA02214.jpg?fit=clip&h=150&w=150",
+    "category": "moon",
+    "family": "round",
+    "source": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia02/pia02214/PIA02214.jpg?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/photojournal/triton-4/",
+      "credit": "NASA/JPL"
+    }
+  },
+  {
+    "id": "eros",
+    "name": "Eros",
+    "clue": "I am asteroid number 433, a small object orbiting the Sun.",
+    "fact": "The NEAR Shoemaker spacecraft landed on Eros in 2001.",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia02/pia02467/PIA02467.jpg?fit=clip&h=150&w=150",
+    "category": "asteroid",
+    "family": "rock",
+    "source": "https://ssd.jpl.nasa.gov/sb/",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia02/pia02467/PIA02467.jpg?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/photojournal/nears-first-whole-eros-mosaic-from-orbit/",
+      "credit": "NASA/JPL/JHUAPL"
+    }
+  },
+  {
+    "id": "ida",
+    "name": "Ida",
+    "clue": "I am asteroid number 243, a small object orbiting the Sun.",
+    "fact": "Ida has a little moon named Dactyl.",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia00/pia00135/PIA00135.jpg?fit=clip&h=150&w=150",
+    "category": "asteroid",
+    "family": "rock",
+    "source": "https://ssd.jpl.nasa.gov/sb/",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia00/pia00135/PIA00135.jpg?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/photojournal/asteroid-ida-five-frame-mosaic/",
+      "credit": "NASA/JPL"
+    }
+  },
+  {
+    "id": "gaspra",
+    "name": "Gaspra",
+    "clue": "I am asteroid number 951, a small object orbiting the Sun.",
+    "fact": "Galileo flew past Gaspra in 1991.",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia00/pia00118/PIA00118.jpg?fit=clip&h=150&w=150",
+    "category": "asteroid",
+    "family": "rock",
+    "source": "https://ssd.jpl.nasa.gov/sb/",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia00/pia00118/PIA00118.jpg?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/photojournal/gaspra-highest-resolution-mosaic/",
+      "credit": "NASA/JPL"
+    }
+  },
+  {
+    "id": "perseverance",
+    "name": "Perseverance",
+    "clue": "I explore Jezero Crater on Mars.",
+    "fact": "Perseverance collects rock samples for possible future study on Earth.",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia26/pia26344/PIA26344.jpg?fit=clip&h=150&w=150",
+    "category": "rover",
+    "family": "rover",
+    "source": "https://www.nasa.gov/missions/",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia26/pia26344/PIA26344.jpg?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/photojournal/perseverances-selfie-with-cheyava-falls/",
+      "credit": "NASA/JPL-Caltech/MSSS"
+    }
+  },
+  {
+    "id": "curiosity",
+    "name": "Curiosity",
+    "clue": "I explore Gale Crater on Mars.",
+    "fact": "Curiosity has a laboratory for studying Martian rocks and soil.",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia24/pia24543/PIA24543.jpg?fit=clip&h=150&w=150",
+    "category": "rover",
+    "family": "rover",
+    "source": "https://www.nasa.gov/missions/",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia24/pia24543/PIA24543.jpg?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/photojournal/curiositys-selfie-at-mont-mercou/",
+      "credit": "NASA/JPL-Caltech/MSSS"
+    }
+  },
+  {
+    "id": "europa",
+    "name": "Europa",
+    "clue": "I orbit Jupiter and may hide an ocean beneath my ice.",
+    "fact": "Europa likely has a salty ocean under its icy surface.",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia02/pia02590/PIA02590.jpg?fit=clip&h=150&w=150",
+    "category": "moon",
+    "family": "round",
+    "source": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia02/pia02590/PIA02590.jpg?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/photojournal/europas-frozen-surface-2/",
+      "credit": "NASA/JPL/University of Arizona"
+    }
+  },
+  {
+    "id": "moon",
+    "name": "Moon",
+    "clue": "I orbit Earth and people have walked on my surface.",
+    "fact": "The Moon is Earth’s natural satellite. People first walked on it in 1969.",
+    "image": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/earths-moon/outreach-materials/NASA-LRO-Moon-mosaic.png?fit=clip&h=150&w=150",
+    "category": "moon",
+    "family": "round",
+    "source": "https://ssd.jpl.nasa.gov/sats/discovery.html",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/earths-moon/outreach-materials/NASA-LRO-Moon-mosaic.png?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/resource/moon-mosaic/",
+      "credit": "NASA Scientific Visualization Studio / Lunar Reconnaissance Orbiter"
+    }
   }
 ];
 if(typeof module!=='undefined')module.exports=SPACE_OBJECTS;
@@ -204,7 +760,7 @@ const SpaceGame=(function engine(){
  function rand(n,rng=globalThis.crypto){if(!Number.isInteger(n)||n<1||n>0x100000000)throw Error("Invalid random range");const v=new Uint32Array(1),limit=0x100000000-0x100000000%n;do{rng.getRandomValues(v)}while(v[0]>=limit);return v[0]%n}
  function shuffle(list,rng){const a=list.slice();for(let i=a.length-1;i>0;i--){const j=rand(i+1,rng);[a[i],a[j]]=[a[j],a[i]]}return a}
  function deck(objects){return objects.filter(o=>o.photo?.url&&o.photo?.source&&o.photo?.credit)}
- function options(objects,o,rng){const pool=objects.filter(x=>x.id!==o.id);const different=shuffle(pool.filter(x=>x.category!==o.category),rng);const same=shuffle(pool.filter(x=>x.category===o.category),rng);return shuffle([o,...different.concat(same).slice(0,2)],rng).map(x=>x.id)}
+ function options(objects,o,rng){const pool=objects.filter(x=>x.id!==o.id);const different=shuffle(pool.filter(x=>x.category!==o.category),rng);const same=shuffle(pool.filter(x=>x.category===o.category),rng);return shuffle([o,...same.concat(different).slice(0,2)],rng).map(x=>x.id)}
  function newRun(name,mode,type){return {name:name.trim().slice(0,24)||"Explorer",mode:mode==="challenge"?"challenge":"adventure",type:"photo",stars:0,earned:0,lives:5,hints:1,streak:0,bestStreak:0,seen:[],found:[],skipped:[],round:null,ended:false,finished:false}}
  function next(run,objects,rng){if(run.ended||run.lives===0||run.round&&!run.round.solved)return false;const pool=deck(objects,run.type),left=pool.filter(o=>!run.seen.includes(o.id));if(!left.length){run.ended=true;run.finished=run.found.length===pool.length;run.round=null;return false}const o=shuffle(left,rng)[0];run.seen.push(o.id);run.round={id:o.id,options:options(pool,o,rng),wrong:[],hint:false,solved:false,gain:0,restored:false};return true}
  function skip(run,objects,rng){const r=run.round;if(!r||r.solved||run.ended)return false;run.skipped??=[];if(!run.skipped.includes(r.id))run.skipped.push(r.id);run.round=null;next(run,objects,rng);return true}
@@ -212,7 +768,7 @@ const SpaceGame=(function engine(){
  function hint(run){const r=run.round;if(!r||r.solved||r.hint||run.ended||run.lives===0||!run.hints)return false;run.hints--;r.hint=true;return true}
  function guess(run,id){const r=run.round;if(!r||r.solved||run.ended||!run.lives||!r.options.includes(id)||r.wrong.includes(id))return "ignored";if(id!==r.id){r.wrong.push(id);run.lives--;run.streak=0;if(!run.lives&&run.mode==="challenge")run.ended=true;return "wrong"}r.solved=true;r.gain=3-r.wrong.length;run.stars+=r.gain;run.earned+=r.gain;run.found.push(r.id);if(!r.wrong.length){run.streak++;run.bestStreak=Math.max(run.bestStreak,run.streak);if(run.streak%5===0&&run.lives<MAX_LIVES){run.lives++;r.restored=true}}return "correct"}
  function resume(run){if(run.mode!=="adventure"||run.lives!==0||run.ended)return false;run.lives=5;run.streak=0;return true}
- function mask(s,name){return String(s).replace(new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g,"\\</main></body></html>"),"gi"),"This object")}
+ function mask(s,name){return String(s).replace(new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"),"This object")}
  return {MAX_LIVES,MAX_HINTS,HINT_COST,rand,shuffle,deck,options,newRun,next,skip,buy,hint,guess,resume,mask};
 })();
 if(typeof module!=='undefined')module.exports=SpaceGame;
@@ -223,7 +779,7 @@ if(typeof document!=='undefined'){const launch=()=>{try{(function browser(G,obje
  // Preserve compatible photo runs, archive retired mixed-deck runs rather than reusing their scores.
  let run=store.run, view="start", imageReady=false, imageFailed=false, renderedId=null, loadToken=0, feedback="";
  store.board=store.board.filter(x=>x&&typeof x.name==="string"&&Number.isFinite(x.stars));
- if(run){const valid=typeof run.name==="string"&&Number.isInteger(run.lives)&&run.lives>=0&&run.lives<=5&&Number.isInteger(run.stars)&&run.stars>=0&&Number.isInteger(run.hints)&&run.hints>=0&&run.hints<=3&&run.type==="photo"&&Array.isArray(run.seen)&&Array.isArray(run.found)&&run.seen.every(id=>map.has(id))&&run.found.every(id=>map.has(id))&&(!run.round||map.has(run.round.id)&&run.round.options?.length===3&&run.round.options.every(id=>map.has(id)));if(!valid){store.retiredRun=run;run=null}else run.skipped??=[];}
+ if(run){const valid=typeof run.name==="string"&&Number.isInteger(run.lives)&&run.lives>=0&&run.lives<=5&&Number.isInteger(run.stars)&&run.stars>=0&&Number.isInteger(run.hints)&&run.hints>=0&&run.hints<=3&&run.type==="photo"&&Array.isArray(run.seen)&&Array.isArray(run.found)&&run.seen.every(id=>map.has(id))&&run.found.every(id=>map.has(id))&&(!run.round||map.has(run.round.id)&&run.round.options?.length===3&&run.round.options.every(id=>map.has(id)));if(!valid){store.retiredRun=run;run=null}else {run.skipped??=[];run.catalogSize??=12;}}
  text("catalog-count",objects.length+" space discoveries with real NASA photographs.");
  const pages=["start","play","end","leaderboard","gallery"];
  function save(){store.run=run;try{if(available)localStorage.setItem(key,JSON.stringify(store))}catch{available=false}$("storage-note").hidden=available}
@@ -231,10 +787,10 @@ if(typeof document!=='undefined'){const launch=()=>{try{(function browser(G,obje
  function text(id,value){$(id).textContent=value}
  function update(){text("stars",run?.stars??0);if(!run)return;const n=G.deck(objects,run.type).length;text("hearts","♥".repeat(run.lives)+"♡".repeat(5-run.lives));text("lives",run.lives+" of 5 lives");text("hints",run.hints+"/3");text("streak",(run.streak%5)+"/5");text("player",run.name+" · "+(run.mode==="challenge"?"Challenge":"Adventure")+" · "+run.found.length+" discovered");text("progress-text",run.seen.length+" of "+n);$("progress").max=n;$("progress").value=run.seen.length}
  function home(){show("start");$("continue").hidden=!run||run.ended;if(run)$("nickname").value=run.name;update()}
- function start(mode){if(run&&!run.ended&&!confirm("Start a new run? Your discovery collection is kept, but this unfinished run will end."))return;if(run&&!run.ended)record();run=G.newRun($("nickname").value,mode,"photo");feedback="";renderedId=null;G.next(run,objects);save();render()}
- function record(){if(!run||run.recorded)return;run.ended=true;run.recorded=true;if(!run.skipped?.length)store.board.push({name:run.name,mode:run.mode,type:run.type,stars:run.stars,found:run.found.length,streak:run.bestStreak,date:Date.now()});store.board.sort((a,b)=>b.stars-a.stars||b.found-a.found||b.streak-a.streak||a.date-b.date);store.board=store.board.slice(0,200);save()}
+ function start(mode){if(run&&!run.ended&&!confirm("Start a new run? Your discovery collection is kept, but this unfinished run will end."))return;if(run&&!run.ended)record();run=G.newRun($("nickname").value,mode,"photo");run.catalogSize=objects.length;feedback="";renderedId=null;G.next(run,objects);save();render()}
+ function record(){if(!run||run.recorded)return;run.ended=true;run.recorded=true;if(!run.skipped?.length&&run.catalogSize===objects.length)store.board.push({catalogSize:run.catalogSize,name:run.name,mode:run.mode,type:run.type,stars:run.stars,found:run.found.length,streak:run.bestStreak,date:Date.now()});store.board.sort((a,b)=>b.stars-a.stars||b.found-a.found||b.streak-a.streak||a.date-b.date);store.board=store.board.slice(0,200);save()}
  function collect(){const k=run.name.toLocaleLowerCase();if(!Object.prototype.hasOwnProperty.call(store.collections,k))Object.defineProperty(store.collections,k,{value:[],enumerable:true,writable:true,configurable:true});const a=store.collections[k];if(!a.includes(run.round.id))a.push(run.round.id)}
- function end(){if(run.ended)record();show("end");update();text("end-title",run.finished?"You found them all!":run.mode==="adventure"&&!run.ended?"Time to recharge":run.skipped?.length&&!run.found.length?"Photos could not be loaded":"Great exploring!");text("end-message",run.stars+" stars · "+run.found.length+" discoveries · Best streak "+run.bestStreak+(run.skipped?.length?" · "+run.skipped.length+" unavailable photos skipped. This run is not ranked.":""));$("recover").hidden=run.ended||run.mode!=="adventure"||run.lives!==0}
+ function end(){if(run.ended)record();show("end");update();text("end-title",run.finished?"You found them all!":run.mode==="adventure"&&!run.ended?"Time to recharge":run.skipped?.length&&!run.found.length?"Photos could not be loaded":"Great exploring!");text("end-message",run.stars+" stars · "+run.found.length+" discoveries · Best streak "+run.bestStreak+(run.skipped?.length?" · "+run.skipped.length+" unavailable photos skipped. This run is not ranked.":"")+(run.catalogSize!==objects.length?" · Catalog changed; start a new run for the current leaderboard.":""));$("recover").hidden=run.ended||run.mode!=="adventure"||run.lives!==0}
  function loadPhoto(q,o){
   const token=++loadToken;imageReady=false;imageFailed=false;const img=$("object-image");img.hidden=true;img.removeAttribute("src");$("image-status").hidden=false;text("image-status","Loading space photograph…");text("photo-note","");
   const loader=new Image();loader.referrerPolicy="no-referrer";
@@ -254,7 +810,7 @@ if(typeof document!=='undefined'){const launch=()=>{try{(function browser(G,obje
  const host=$("answers");host.replaceChildren();for(const id of q.options){const b=document.createElement("button");b.className="answer";b.textContent=map.get(id).name;b.disabled=!imageReady||q.solved||q.wrong.includes(id);if(q.solved&&id===q.id)b.classList.add("correct");b.onclick=()=>{if(!imageReady)return;const outcome=G.guess(run,id);if(outcome==="correct"){collect();feedback="+"+q.gain+" stars"+(q.restored?" · +1 heart!":"")}else if(outcome==="wrong")feedback="Not this one. Try another. −1 heart.";save();render()};host.append(b)}
  text("message",q.solved?"+"+q.gain+" stars"+(q.restored?" · +1 heart restored!":""):feedback|| (q.wrong.length?"Not this one. Try another.":"Choose an answer when you're ready."));$("clue").hidden=!q.hint||q.solved;text("clue","Hint: "+G.mask(o.clue,o.name));$("fact").hidden=!q.solved;text("fact",o.fact);$("credit").hidden=!q.solved||!o.photo;if(o.photo){$("credit").href=o.photo.source;text("credit","Photo: "+o.photo.credit)}$("clue-button").disabled=!imageReady||q.solved||q.hint||run.hints===0;$("buy").disabled=!imageReady||run.stars<G.HINT_COST||run.hints>=G.MAX_HINTS;$("next").disabled=!q.solved;
  }
- function ranks(){show("leaderboard");const items=store.board.filter(x=>x.type==="photo"&&x.mode===$("rank-mode").value);const host=$("ranks");host.replaceChildren();const best=new Set();for(const a of items){const k=a.name.toLocaleLowerCase();if(best.has(k))continue;best.add(k);const li=document.createElement("li");li.textContent=a.name+" — "+a.stars+" ★ · "+a.found+" discoveries";host.append(li);if(best.size>=20)break}if(!best.size){const li=document.createElement("li");li.textContent="No finished runs yet.";host.append(li)}}
+ function ranks(){show("leaderboard");const items=store.board.filter(x=>x.type==="photo"&&(x.catalogSize??12)===objects.length&&x.mode===$("rank-mode").value);const host=$("ranks");host.replaceChildren();const best=new Set();for(const a of items){const k=a.name.toLocaleLowerCase();if(best.has(k))continue;best.add(k);const li=document.createElement("li");li.textContent=a.name+" — "+a.stars+" ★ · "+a.found+" discoveries";host.append(li);if(best.size>=20)break}if(!best.size){const li=document.createElement("li");li.textContent="No finished runs yet.";host.append(li)}}
  function gallery(){show("gallery");const name=run?.name||$("nickname").value.trim()||"Explorer";const ids=(Object.prototype.hasOwnProperty.call(store.collections,name.toLocaleLowerCase())?store.collections[name.toLocaleLowerCase()]:[]).filter(id=>map.has(id));text("gallery-info",name+" · "+ids.length+" discoveries");const host=$("gallery-list");host.replaceChildren();for(const id of ids){const o=map.get(id);if(!o)continue;const card=document.createElement("article");const h=document.createElement("h3");h.textContent=o.name;card.append(h);if(o.photo){const img=document.createElement("img");img.src=o.photo.url;img.alt=o.name;img.loading="lazy";img.referrerPolicy="no-referrer";img.onerror=()=>card.remove();card.append(img);const a=document.createElement("a");a.href=o.photo.source;a.target="_blank";a.rel="noopener noreferrer";a.textContent=o.photo.credit;card.append(a)}const p=document.createElement("p");p.textContent=o.fact;card.append(p);host.append(card)}}
  $("adventure").onclick=()=>start("adventure");$("challenge").onclick=()=>start("challenge");$("continue").onclick=()=>{renderedId=null;feedback="";render()};$("home").onclick=home;$("rank").onclick=ranks;$("collection").onclick=gallery;$("rank-mode").onchange=ranks;
  $("buy").onclick=()=>{if(imageReady&&G.buy(run)){feedback="One hint added. −"+G.HINT_COST+" stars.";save();render()}};$("clue-button").onclick=()=>{if(imageReady&&G.hint(run)){save();render()}};$("next").onclick=()=>{if(!run.round?.solved)return;feedback="";G.next(run,objects);save();render()};$("recover").onclick=()=>{if(G.resume(run)){feedback="Five hearts restored. Keep exploring!";save();render()}};$("finish").onclick=()=>{if(confirm("End this run and save your score?")){record();end()}};$("new-game").onclick=home;
@@ -262,7 +818,6 @@ if(typeof document!=='undefined'){const launch=()=>{try{(function browser(G,obje
  for(const id of ['home','rank','collection','adventure','challenge','continue'])$(id).disabled=false;
  $('boot-status').hidden=true;
 })(SpaceGame,SPACE_OBJECTS);}catch(e){console.error('Space Shadows startup failed',e);const el=document.getElementById('boot-status');if(el){el.hidden=false;el.textContent='Game could not start. Please reload this page.';}}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',launch,{once:true});else launch();}
-
 
 (function retireOldCache(){if(!('serviceWorker' in navigator))return;navigator.serviceWorker.getRegistration(location.href).then(reg=>{if(reg&&new URL(reg.scope).pathname.endsWith('/space-shadows/'))return reg.unregister()}).catch(()=>{});if('caches' in window)caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('space-shadows-')).map(k=>caches.delete(k)))).catch(()=>{});})();
 </script></body></html>
