@@ -56,3 +56,5 @@ These are original schematic learning icons, not NASA photos or precise shape re
 - `CREDITS.md`, `TEST_RESULTS.md` — sources, rights and verification
 
 To change the catalog, update objects.js and image files together. For future site releases change the cache name in sw.js to refresh stored assets.
+
+Ready for deployment.
