@@ -1,94 +1,46 @@
 'use strict';
-const SpaceGame = (() => {
-  const STORAGE_KEY = 'space-shadows-v1';
-  // Rejection sampling avoids modulo bias. No Math.random fallback.
-  function randomInt(n, rng = globalThis.crypto) {
-    if (!Number.isInteger(n) || n < 1 || n > 0x100000000) throw new RangeError('Invalid range');
-    const v = new Uint32Array(1), limit = 0x100000000 - (0x100000000 % n);
-    do { rng.getRandomValues(v); } while (v[0] >= limit);
-    return v[0] % n;
-  }
-  function shuffle(list, rng) {
-    const copy = list.slice();
-    for (let i = copy.length - 1; i > 0; i--) { const j = randomInt(i + 1, rng); [copy[i], copy[j]] = [copy[j], copy[i]]; }
-    return copy;
-  }
-  function remaining(objects, seen, rng) { const used = new Set(seen); return shuffle(objects.filter(o => !used.has(o.id)), rng); }
-  const visual = o => ({round:'round',ringed:'round',rock:'rock',star:'star',cluster:'cluster',constellation:'constellation',spiral:'galaxy',galaxy:'galaxy',nebula:'nebula',probe:'hardware',hubble:'hardware',telescope:'hardware',station:'hardware',dish:'hardware',webb:'hardware',sputnik:'hardware',lander:'lander',capsule:'capsule',person:'person',rocket:'rocket',rover:'rover',helicopter:'helicopter',comet:'comet'})[o.family] || o.family;
-  function choices(objects, correct, count, rng, excluded = []) {
-    const used = new Set([correct.id, ...excluded]);
-    let candidates = objects.filter(o => !used.has(o.id) && visual(o) !== visual(correct) && o.category !== correct.category);
-    const result = [correct];
-    while (result.length < count && candidates.length) { const o = candidates[randomInt(candidates.length, rng)]; result.push(o); candidates = candidates.filter(c => visual(c) !== visual(o) && c.category !== o.category); }
-    if (result.length !== count) throw Error('Not enough distinct choices');
-    return shuffle(result, rng);
-  }
-  function cleanState(raw, objects) {
-    const valid = new Set(objects.map(o => o.id));
-    const seen = [...new Set(Array.isArray(raw?.seen) ? raw.seen.filter(id => valid.has(id)) : [])];
-    return {seen, stars: Math.min(seen.length, Math.max(0, Number.isInteger(raw?.stars) ? raw.stars : 0)), count: raw?.count === 3 ? 3 : 2};
-  }
-  function markShown(state, obj) { if (state.seen.includes(obj.id)) throw Error('Object already shown'); state.seen.push(obj.id); }
-  function init(objects, doc = document) {
-    const $ = id => doc.getElementById(id);
-    let state; let storageAvailable = true;
-    try { state = cleanState(JSON.parse(localStorage.getItem(STORAGE_KEY)), objects); } catch { state = cleanState(null, objects); storageAvailable = false; }
-    const persist = () => { if (storageAvailable) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch { storageAvailable = false; } } $('storage-note').hidden = storageAvailable; };
-    let queue = remaining(objects, state.seen), current = null, revealed = false, wrong = new Set(), options = [];
-    const updateScore = () => { $('stars').textContent = state.stars; $('progress-text').textContent = `${state.seen.length} of ${objects.length}`; $('progress').value = state.seen.length; $('progress').max = objects.length; };
-    function complete() { current = null; $('play').hidden = true; $('complete').hidden = false; $('final-stars').textContent = `Stars earned: ${state.stars}`; updateScore(); $('complete-title').focus(); }
-    function renderChoices() {
-      const host = $('answers'); host.replaceChildren();
-      for (const option of options) {
-        const b = doc.createElement('button'); b.type = 'button'; b.className = 'answer'; b.textContent = option.name;
-        if (wrong.has(option.id)) { b.disabled = true; b.classList.add('wrong'); }
-        if (revealed) { b.disabled = true; if (option.id === current.id) b.classList.add('correct'); }
-        b.addEventListener('click', () => guess(option,b)); host.append(b);
-      }
-    }
-    function next() {
-      if (!queue.length) { complete(); return; }
-      current = queue.shift(); markShown(state,current); persist(); // Save when presented, not when answered.
-      revealed = false; wrong = new Set(); options = choices(objects,current,state.count);
-      $('play').hidden = false; $('complete').hidden = true; $('object-image').src = current.image; $('object-image').classList.add('shadow'); $('object-image').alt = 'A mystery space illustration';
-      $('question').textContent = 'What is this space shadow?'; $('message').textContent = "Choose an answer when you're ready.";
-      $('fact').hidden = true; $('fact').textContent = ''; $('clue').hidden = true; $('clue').textContent = '';
-      $('clue-button').disabled = false; $('show-button').disabled = false; $('next').disabled = true;
-      renderChoices(); updateScore();
-    }
-    function guess(option, button) {
-      if (revealed || wrong.has(option.id)) return;
-      if (option.id === current.id) { reveal(true); return; }
-      wrong.add(option.id); button.disabled = true; button.classList.add('wrong'); $('message').textContent = 'Not this one. Try another.';
-      // A wrong answer changes only that option and the feedback message.
-    }
-    function reveal(correct) {
-      if (revealed || !current) return;
-      revealed = true; if (correct) state.stars++; persist(); updateScore();
-      $('object-image').classList.remove('shadow'); $('object-image').alt = `Illustration of ${current.name}`;
-      const name = ['Sun','Moon','International Space Station'].includes(current.name) ? `the ${current.name}` : current.name;
-      $('message').textContent = correct ? `Yes! It is ${name}.` : `It is ${name}.`;
-      $('clue').hidden = true; $('fact').textContent = current.fact; $('fact').hidden = false;
-      $('clue-button').disabled = true; $('show-button').disabled = true; $('next').disabled = false; renderChoices();
-    }
-    $('clue-button').addEventListener('click', () => { if (current && !revealed) { $('clue').textContent = current.clue; $('clue').hidden = false; $('clue-button').disabled = true; } });
-    $('show-button').addEventListener('click', () => reveal(false));
-    $('next').addEventListener('click', () => { if (revealed) next(); });
-    $('again').addEventListener('click', () => { state = {seen:[],stars:0,count:state.count}; persist(); queue = remaining(objects, state.seen); next(); });
-    for (const radio of doc.querySelectorAll('input[name="choices"]')) {
-      radio.checked = Number(radio.value) === state.count;
-      radio.addEventListener('change', () => {
-        if (!radio.checked) return;
-        state.count = Number(radio.value); persist();
-        if (current && !revealed) { options = choices(objects,current,state.count,undefined,[...wrong]); renderChoices(); }
-      });
-    }
-    persist(); next();
-  }
-  return {randomInt, shuffle, remaining, choices, cleanState, markShown, init, visual};
+const SpaceGame=(function engine(){
+ const MAX_LIVES=5, MAX_HINTS=3, HINT_COST=1;
+ function rand(n,rng=globalThis.crypto){if(!Number.isInteger(n)||n<1||n>0x100000000)throw Error("Invalid random range");const v=new Uint32Array(1),limit=0x100000000-0x100000000%n;do{rng.getRandomValues(v)}while(v[0]>=limit);return v[0]%n}
+ function shuffle(list,rng){const a=list.slice();for(let i=a.length-1;i>0;i--){const j=rand(i+1,rng);[a[i],a[j]]=[a[j],a[i]]}return a}
+ function deck(objects,type){return type==="photo"?objects.filter(o=>o.photo):objects}
+ function options(objects,o,rng){const pool=objects.filter(x=>x.id!==o.id);const different=shuffle(pool.filter(x=>x.category!==o.category),rng);const same=shuffle(pool.filter(x=>x.category===o.category),rng);return shuffle([o,...different.concat(same).slice(0,2)],rng).map(x=>x.id)}
+ function newRun(name,mode,type){return {name:name.trim().slice(0,24)||"Explorer",mode:mode==="challenge"?"challenge":"adventure",type:type==="full"?"full":"photo",stars:0,earned:0,lives:5,hints:1,streak:0,bestStreak:0,seen:[],found:[],round:null,ended:false,finished:false}}
+ function next(run,objects,rng){if(run.ended||run.lives===0||run.round&&!run.round.solved)return false;const pool=deck(objects,run.type),left=pool.filter(o=>!run.seen.includes(o.id));if(!left.length){run.ended=true;run.finished=true;run.round=null;return false}const o=shuffle(left,rng)[0];run.seen.push(o.id);run.round={id:o.id,options:options(pool,o,rng),wrong:[],hint:false,solved:false,gain:0,restored:false};return true}
+ function buy(run){if(run.ended||run.lives===0||run.hints>=MAX_HINTS||run.stars<HINT_COST)return false;run.stars-=HINT_COST;run.hints++;return true}
+ function hint(run){const r=run.round;if(!r||r.solved||r.hint||run.ended||run.lives===0||!run.hints)return false;run.hints--;r.hint=true;return true}
+ function guess(run,id){const r=run.round;if(!r||r.solved||run.ended||!run.lives||!r.options.includes(id)||r.wrong.includes(id))return "ignored";if(id!==r.id){r.wrong.push(id);run.lives--;run.streak=0;if(!run.lives&&run.mode==="challenge")run.ended=true;return "wrong"}r.solved=true;r.gain=3-r.wrong.length;run.stars+=r.gain;run.earned+=r.gain;run.found.push(r.id);if(!r.wrong.length){run.streak++;run.bestStreak=Math.max(run.bestStreak,run.streak);if(run.streak%5===0&&run.lives<MAX_LIVES){run.lives++;r.restored=true}}return "correct"}
+ function resume(run){if(run.mode!=="adventure"||run.lives!==0||run.ended)return false;run.lives=5;run.streak=0;return true}
+ function mask(s,name){return String(s).replace(new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"),"This object")}
+ return {MAX_LIVES,MAX_HINTS,HINT_COST,rand,shuffle,deck,options,newRun,next,buy,hint,guess,resume,mask};
 })();
-if (typeof module !== 'undefined') module.exports = SpaceGame;
-if (typeof document !== 'undefined') {
-  document.addEventListener('DOMContentLoaded', () => SpaceGame.init(SPACE_OBJECTS));
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('./sw.js').catch(() => {});
-}
+if(typeof module!=='undefined')module.exports=SpaceGame;
+if(typeof document!=='undefined'){document.addEventListener('DOMContentLoaded',()=>(function browser(G,objects){
+ const $=id=>document.getElementById(id), key="space-shadows-v2", map=new Map(objects.map(o=>[o.id,o]));
+ let store={run:null,board:[],collections:{}}, available=true;
+ try{const raw=JSON.parse(localStorage.getItem(key));if(raw&&Array.isArray(raw.board)&&raw.collections&&typeof raw.collections==="object")store=raw}catch{available=false}
+ let run=store.run, view="start", imageFailed=false, renderedId=null, feedback="";
+ const pages=["start","play","end","leaderboard","gallery"];
+ function save(){store.run=run;try{if(available)localStorage.setItem(key,JSON.stringify(store))}catch{available=false}$("storage-note").hidden=available}
+ function show(page){view=page;for(const p of pages)$(p).hidden=p!==page;window.scrollTo(0,0)}
+ function text(id,value){$(id).textContent=value}
+ function update(){text("stars",run?.stars??0);if(!run)return;const n=G.deck(objects,run.type).length;text("hearts","♥".repeat(run.lives)+"♡".repeat(5-run.lives));text("lives",run.lives+" of 5 lives");text("hints",run.hints+"/3");text("streak",(run.streak%5)+"/5");text("player",run.name+" · "+(run.mode==="challenge"?"Challenge":"Adventure")+" · "+run.found.length+" discovered");text("progress-text",run.seen.length+" of "+n);$("progress").max=n;$("progress").value=run.seen.length}
+ function home(){show("start");$("continue").hidden=!run||run.ended;if(run)$("nickname").value=run.name;update()}
+ function start(mode){if(run&&!run.ended&&!confirm("Start a new run? Your discovery collection is kept, but this unfinished run will end."))return;if(run&&!run.ended)record();run=G.newRun($("nickname").value,mode,$("deck").value);feedback="";renderedId=null;G.next(run,objects);save();render()}
+ function record(){if(!run||run.recorded)return;run.ended=true;run.recorded=true;store.board.push({name:run.name,mode:run.mode,type:run.type,stars:run.stars,found:run.found.length,streak:run.bestStreak,date:Date.now()});store.board.sort((a,b)=>b.stars-a.stars||b.found-a.found||b.streak-a.streak||a.date-b.date);store.board=store.board.slice(0,200);save()}
+ function collect(){const k=run.name.toLocaleLowerCase();if(!Object.prototype.hasOwnProperty.call(store.collections,k))Object.defineProperty(store.collections,k,{value:[],enumerable:true,writable:true,configurable:true});const a=store.collections[k];if(!a.includes(run.round.id))a.push(run.round.id)}
+ function end(){if(run.ended)record();show("end");update();text("end-title",run.finished?"You found them all!":run.mode==="adventure"&&!run.ended?"Time to recharge":"Great exploring!");text("end-message",run.stars+" stars · "+run.found.length+" discoveries · Best streak "+run.bestStreak);$("recover").hidden=run.ended||run.mode!=="adventure"||run.lives!==0}
+ function questionText(o){return G.mask(o.fact,o.name)}
+ function fallback(o){$("object-image").hidden=true;$("text-question").hidden=false;text("text-question",questionText(o));text("photo-note",o.photo?"Photo unavailable. Read the question instead.":"Text discovery · No verified photograph yet.")}
+ function render(){if(!run){home();return}if(run.ended||!run.lives){end();return}if(!run.round){G.next(run,objects);save();if(run.ended){end();return}}const q=run.round,o=map.get(q.id);if(!o){home();return}show("play");update();
+ if(renderedId!==q.id){renderedId=q.id;imageFailed=false;$("object-image").hidden=true;$("text-question").hidden=true;if(o.photo){const img=$("object-image");img.onload=()=>{if(run?.round?.id===o.id&&!imageFailed){img.hidden=false;$("text-question").hidden=true;text("photo-note","Real space photograph · color may be scientifically processed.")}};img.onerror=()=>{if(run?.round?.id===o.id){imageFailed=true;fallback(o)}};img.src=o.photo.url;img.hidden=false;text("photo-note","Real space photograph")}else fallback(o)}
+ if(imageFailed||!o.photo)fallback(o);$("object-image").classList.toggle("mystery",!q.solved);$("object-image").alt=q.solved?"Photograph of "+o.name:"Mystery space photograph";text("question",q.solved?"Yes! It is "+o.name+".":o.photo&&!imageFailed?"What is this space object?":"Which space object matches this fact?");
+ const host=$("answers");host.replaceChildren();for(const id of q.options){const b=document.createElement("button");b.className="answer";b.textContent=map.get(id).name;b.disabled=q.solved||q.wrong.includes(id);if(q.solved&&id===q.id)b.classList.add("correct");b.onclick=()=>{const outcome=G.guess(run,id);if(outcome==="correct"){collect();feedback="+"+q.gain+" stars"+(q.restored?" · +1 heart!":"")}else if(outcome==="wrong")feedback="Not this one. Try another. −1 heart.";save();render()};host.append(b)}
+ text("message",q.solved?"+"+q.gain+" stars"+(q.restored?" · +1 heart restored!":""):feedback|| (q.wrong.length?"Not this one. Try another.":"Choose an answer when you're ready."));$("clue").hidden=!q.hint||q.solved;text("clue","Hint: "+G.mask(o.clue,o.name));$("fact").hidden=!q.solved;text("fact",o.fact);$("credit").hidden=!q.solved||!o.photo;if(o.photo){$("credit").href=o.photo.source;text("credit","Photo: "+o.photo.credit)}$("clue-button").disabled=q.solved||q.hint||run.hints===0;$("buy").disabled=run.stars<1||run.hints>=3;$("next").disabled=!q.solved;
+ }
+ function ranks(){show("leaderboard");const items=store.board.filter(x=>x.type===$("rank-deck").value&&x.mode===$("rank-mode").value);const host=$("ranks");host.replaceChildren();const best=new Set();for(const a of items){const k=a.name.toLocaleLowerCase();if(best.has(k))continue;best.add(k);const li=document.createElement("li");li.textContent=a.name+" — "+a.stars+" ★ · "+a.found+" discoveries";host.append(li);if(best.size>=20)break}if(!best.size){const li=document.createElement("li");li.textContent="No finished runs yet.";host.append(li)}}
+ function gallery(){show("gallery");const name=run?.name||$("nickname").value.trim()||"Explorer";const ids=Object.prototype.hasOwnProperty.call(store.collections,name.toLocaleLowerCase())?store.collections[name.toLocaleLowerCase()]:[];text("gallery-info",name+" · "+ids.length+" discoveries");const host=$("gallery-list");host.replaceChildren();for(const id of ids){const o=map.get(id);if(!o)continue;const card=document.createElement("article");const h=document.createElement("h3");h.textContent=o.name;card.append(h);if(o.photo){const img=document.createElement("img");img.src=o.photo.url;img.alt=o.name;img.loading="lazy";img.referrerPolicy="no-referrer";img.onerror=()=>img.hidden=true;card.append(img);const a=document.createElement("a");a.href=o.photo.source;a.target="_blank";a.rel="noopener noreferrer";a.textContent=o.photo.credit;card.append(a)}const p=document.createElement("p");p.textContent=o.fact;card.append(p);host.append(card)}}
+ $("adventure").onclick=()=>start("adventure");$("challenge").onclick=()=>start("challenge");$("continue").onclick=()=>{renderedId=null;feedback="";render()};$("home").onclick=home;$("rank").onclick=ranks;$("collection").onclick=gallery;$("rank-deck").onchange=ranks;$("rank-mode").onchange=ranks;
+ $("buy").onclick=()=>{if(G.buy(run)){feedback="One hint added. −1 star.";save();render()}};$("clue-button").onclick=()=>{if(G.hint(run)){save();render()}};$("next").onclick=()=>{if(!run.round?.solved)return;feedback="";G.next(run,objects);save();render()};$("recover").onclick=()=>{if(G.resume(run)){feedback="Five hearts restored. Keep exploring!";save();render()}};$("finish").onclick=()=>{if(confirm("End this run and save your score?")){record();end()}};$("new-game").onclick=home;
+ save();if(run&&!run.ended)render();else home();
+})(SpaceGame,SPACE_OBJECTS));if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});}

@@ -1,5 +1,5 @@
-/* Original educational collection. See CREDITS.md. */
-const SPACE_OBJECTS = [
+/* 500 educational records; verified photo references are explicitly marked. */
+const SPACE_OBJECTS=[
   {
     "id": "sun",
     "name": "Sun",
@@ -8,7 +8,12 @@ const SPACE_OBJECTS = [
     "image": "images/sun.svg",
     "category": "star",
     "family": "star",
-    "source": "https://science.nasa.gov/solar-system/"
+    "source": "https://science.nasa.gov/solar-system/",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia26/pia26681/PIA26681.jpg?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/photojournal/image-of-sun-from-nasas-solar-dynamics-observatory/",
+      "credit": "NASA/GSFC/Solar Dynamics Observatory"
+    }
   },
   {
     "id": "mercury",
@@ -18,7 +23,12 @@ const SPACE_OBJECTS = [
     "image": "images/mercury.svg",
     "category": "planet",
     "family": "round",
-    "source": "https://science.nasa.gov/solar-system/"
+    "source": "https://science.nasa.gov/solar-system/",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia10/pia10398/PIA10398.jpg?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/photojournal/mercury-shows-its-true-colors/",
+      "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington"
+    }
   },
   {
     "id": "venus",
@@ -28,7 +38,12 @@ const SPACE_OBJECTS = [
     "image": "images/venus.svg",
     "category": "planet",
     "family": "round",
-    "source": "https://science.nasa.gov/solar-system/"
+    "source": "https://science.nasa.gov/solar-system/",
+    "photo": {
+      "url": "https://science.nasa.gov/wp-content/uploads/2024/03/venus-mariner-10-pia23791-fig2.jpg",
+      "source": "https://science.nasa.gov/image-detail/venus-mariner-10-pia23791-fig2-2/",
+      "credit": "NASA/JPL-Caltech"
+    }
   },
   {
     "id": "earth",
@@ -38,7 +53,12 @@ const SPACE_OBJECTS = [
     "image": "images/earth.svg",
     "category": "planet",
     "family": "round",
-    "source": "https://science.nasa.gov/solar-system/"
+    "source": "https://science.nasa.gov/solar-system/",
+    "photo": {
+      "url": "https://images-assets.nasa.gov/image/as17-148-22727/as17-148-22727~medium.jpg",
+      "source": "https://science.nasa.gov/resource/the-blue-marble/",
+      "credit": "NASA Johnson Space Center"
+    }
   },
   {
     "id": "mars",
@@ -48,7 +68,12 @@ const SPACE_OBJECTS = [
     "image": "images/mars.svg",
     "category": "planet",
     "family": "round",
-    "source": "https://science.nasa.gov/solar-system/"
+    "source": "https://science.nasa.gov/solar-system/",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia02/pia02981/PIA02981.jpg?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/photojournal/mars-full-disk-approach-view-from-mariner-7/",
+      "credit": "NASA/JPL"
+    }
   },
   {
     "id": "jupiter",
@@ -58,7 +83,12 @@ const SPACE_OBJECTS = [
     "image": "images/jupiter.svg",
     "category": "planet",
     "family": "round",
-    "source": "https://science.nasa.gov/solar-system/"
+    "source": "https://science.nasa.gov/solar-system/",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia01/pia01509/PIA01509.jpg?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/photojournal/jupiter-full-disk-with-great-red-spot/",
+      "credit": "NASA/JPL"
+    }
   },
   {
     "id": "saturn",
@@ -68,7 +98,12 @@ const SPACE_OBJECTS = [
     "image": "images/saturn.svg",
     "category": "planet",
     "family": "ringed",
-    "source": "https://science.nasa.gov/solar-system/"
+    "source": "https://science.nasa.gov/solar-system/",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/general/images/2024/03/saturn-farewell-pia21345.jpg",
+      "source": "https://science.nasa.gov/image-detail/amf-cda9ff2b-35bd-4a6f-9c87-de73faf68c94/",
+      "credit": "NASA/JPL-Caltech/Space Science Institute"
+    }
   },
   {
     "id": "uranus",
@@ -78,7 +113,12 @@ const SPACE_OBJECTS = [
     "image": "images/uranus.svg",
     "category": "planet",
     "family": "ringed",
-    "source": "https://science.nasa.gov/solar-system/"
+    "source": "https://science.nasa.gov/solar-system/",
+    "photo": {
+      "url": "https://images-assets.nasa.gov/image/PIA18182/PIA18182~orig.jpg?crop=faces%2Cfocalpoint&fit=clip&h=1720&w=1720",
+      "source": "https://science.nasa.gov/image-detail/amf-pia18182/",
+      "credit": "NASA/JPL"
+    }
   },
   {
     "id": "neptune",
@@ -88,7 +128,12 @@ const SPACE_OBJECTS = [
     "image": "images/neptune.svg",
     "category": "planet",
     "family": "round",
-    "source": "https://science.nasa.gov/solar-system/"
+    "source": "https://science.nasa.gov/solar-system/",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/2023/09/p/i/a/0/PIA01492-1.jpg?fit=clip&h=2185&w=2188",
+      "source": "https://science.nasa.gov/image-detail/amf-2a9a3aef-acf0-4334-b13e-9adb839cf331/",
+      "credit": "NASA/JPL"
+    }
   },
   {
     "id": "ceres",
@@ -98,7 +143,12 @@ const SPACE_OBJECTS = [
     "image": "images/ceres.svg",
     "category": "dwarf planet",
     "family": "round",
-    "source": "https://science.nasa.gov/solar-system/"
+    "source": "https://science.nasa.gov/solar-system/",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia18/pia18923/PIA18923.jpg?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/photojournal/cratered-surface-of-ceres/",
+      "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA"
+    }
   },
   {
     "id": "pluto",
@@ -108,7 +158,12 @@ const SPACE_OBJECTS = [
     "image": "images/pluto.svg",
     "category": "dwarf planet",
     "family": "round",
-    "source": "https://science.nasa.gov/solar-system/"
+    "source": "https://science.nasa.gov/solar-system/",
+    "photo": {
+      "url": "https://images-assets.nasa.gov/image/PIA19702/PIA19702~large.jpg?crop=faces%2Cfocalpoint&fit=clip&h=1920&w=1920",
+      "source": "https://science.nasa.gov/image-detail/amf-pia19702/",
+      "credit": "NASA/JHUAPL/SwRI"
+    }
   },
   {
     "id": "haumea",
@@ -3848,7 +3903,12 @@ const SPACE_OBJECTS = [
     "image": "images/vesta.svg",
     "category": "asteroid",
     "family": "rock",
-    "source": "https://ssd.jpl.nasa.gov/sb/"
+    "source": "https://ssd.jpl.nasa.gov/sb/",
+    "photo": {
+      "url": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia14/pia14317/PIA14317.jpg?fit=clip&h=150&w=150",
+      "source": "https://science.nasa.gov/photojournal/full-frame-image-of-vesta/",
+      "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA"
+    }
   },
   {
     "id": "astraea",
@@ -5001,4 +5061,4 @@ const SPACE_OBJECTS = [
     "source": "https://www.nasa.gov/missions/"
   }
 ];
-if (typeof module !== "undefined") module.exports = SPACE_OBJECTS;
+if(typeof module!=='undefined')module.exports=SPACE_OBJECTS;
